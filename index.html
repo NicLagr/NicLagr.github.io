@@ -651,7 +651,7 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
 <section class="view view-page" data-view="work" id="work" hidden>
   <div class="wrap">
     <h1 class="page-title">Work</h1>
-    <p class="page-sub">Eight projects, from two co-ops to things I built on my own.</p>
+    <p class="page-sub">Nine projects, from a contract and two co-ops to things I built on my own.</p>
     <div class="all-grid" id="allGrid" data-spec="Framer · CMS collection · all projects"></div>
   </div>
 <footer class="wrap site-footer"><span>Nicolò Lagravinese, 2026</span><span class="foot-links"><a href="#contact">Email</a><a href="https://www.linkedin.com/in/nicolo-lagravinese/" target="_blank" rel="noopener">LinkedIn</a><a href="Nicolo_Lagravinese_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span></footer>
@@ -663,7 +663,7 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
       <div class="about-photo" id="aboutPortrait"><img src="img/life/portrait.jpg" alt="Nicolò on a rooftop at night, city skyline behind him"></div>
       <div class="about-text">
         <h2>Hey, I’m Nicolò.</h2>
-        <p>I design software and build the frontend myself, so what I draw is what ships.</p>
+        <p>I’m a product designer who builds: I design the experience and ship it in code. Most recently I was a design engineer at Noto, and before that two co-ops, at GE Aerospace and Tulip Interfaces, plus a CRM I built and still run for a local jewelry store.</p>
         <p>I grew up in awe of console interfaces, and what stayed with me was how much a single object could hold. I’ve made three small games in Unity, and I study Computer Science and Interaction Design at Northeastern, with a minor in History.</p>
         <p class="now"><span class="about-label">Currently</span>Finishing my degree and starting new projects, keeping each one fluid from first idea to launch and after.</p>
       </div>
@@ -678,6 +678,7 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
       <div class="about-rows">
         <div class="about-label">Experience</div>
         <div class="xp">
+          <div class="xr"><b>Noto</b><span>Design Engineer, contract</span><em>2026</em></div>
           <div class="xr"><b>GE Aerospace</b><span>UX Design and Frontend Co-op</span><em>2026</em></div>
           <div class="xr"><b>Tulip Interfaces</b><span>Platform Support Engineer</span><em>2025</em></div>
           <div class="xr"><b>Tulip Interfaces</b><span>UX Engineer Co-op</span><em>2025</em></div>
@@ -791,6 +792,12 @@ function hydrateIcons(root = document) {
 /* ---------- content ---------- */
 const CS = id => `#${id}`;
 const PROJECTS = [
+  { id: 'noto', title: 'Noto', org: 'Noto', year: '2026', role: 'Design Engineer · Design + Full-Stack', acc: '#b69dff', img: 'img/cs/noto/noto-hero.jpg', pos: [.5, .5],
+    sub: 'Product design and engineering for a scheduling platform used by tutoring and lesson businesses.',
+    hi: ['Led the Notification Center: an audit of every email the product sends, layout options reviewed with the team’s design engineer, and a settings page where admins choose who gets each session email.',
+      'Touch-first interactions: a scroll-wheel time picker for phones, chosen from a side-by-side mockup, and CRM board columns that collapse in place.',
+      '35 merged pull requests in Next.js, TypeScript and Postgres, each checked with Playwright on desktop and phone widths.'],
+    tags: ['Product Design', 'Next.js', 'TypeScript', 'Postgres', 'Tailwind', 'Playwright'] },
   { id: 'weather-viz', title: 'Weather & Flight Visualization', org: 'GE Aerospace', year: '2026', role: 'UX Design & Frontend', acc: '#7fb6ff', viz: 'globe',
     sub: 'A real-time 3D weather and flight visualization tool for domain scientists and aviation partners.',
     hi: ['Facilitated 12 user research sessions over 3 months with domain scientists and aviation partners, directly shaping color gradients and legends, wind barbs, and a dedicated demo mode.',
@@ -841,6 +848,7 @@ const PROJECTS = [
     tags: ['React', 'Three.js', 'Tailwind', 'Framer Motion'] },
 ];
 const SHORT = {
+  'noto': ['Product design for a scheduling platform, request to shipped code', ['Led the Notification Center from audit to launch.', '35 merged pull requests, each from a customer request.']],
   'weather-viz': ['3D weather and flight visualization for aviation scientists', ['Ran 12 research sessions with scientists and aviation partners over 3 months.', 'Designed the compare mode and a two-tier layer system for power users.']],
   'signpost': ['Emissions planning for airline fleets', ['Designed every primary page in Figma, then built them in Vue.', 'Cut revision rounds from 3 or 4 down to 1 or 2 with an AI-assisted mockup-to-code flow.']],
   'mission-control': ['A live global dashboard for executive factory tours', ['Owned design, data wiring and deployment end to end.', 'Now installed permanently in Tulip’s Mission Control room.']],
@@ -2095,6 +2103,71 @@ function frame(now) {
    ===================================================================== */
 const IMG = (p, f) => `img/cs/${p}/${f}`;
 const CASES = {
+  noto: {
+    title: 'Designing and building product for a scheduling platform, from customer request to shipped code',
+    cover: { src: IMG('noto', 'noto-hero.jpg'), pos: '50% 50%' },
+    meta: [['Role', 'Design engineer, contract'], ['Team', 'Embedded with the team, 1:1s with my mentor and standups'], ['Timeline', 'October to November 2026, about 30 hours a week'], ['Built with', 'Next.js, TypeScript, Postgres, Tailwind, Playwright']],
+    glance: [
+      ['Problem', 'Tutoring and lesson businesses kept asking for things the product couldn’t do, often things blocking them, like choosing who gets each session email.'],
+      ['What I did', 'Took each request from an audit and a mockup of the options to built, reviewed code: email notifications, a phone time picker, the calendar and CRM automation.'],
+      ['Result', '35 merged pull requests, each from a customer request and each through code review.'],
+    ],
+    sections: [
+      { h: 'Email notifications',
+        p: ['Noto runs the day for tutoring and lesson businesses: sessions on a calendar, families and instructors, billing, and a CRM for new leads. I joined a small team as a design engineer, so I owned features end to end. Dexter, a founding engineer, was my mentor and reviewed every pull request.',
+          'The biggest project. Who got each session email (created, rescheduled, cancelled) was hard-coded, separately for every email. One business wanted families to stop getting them and a set list of admins to get them instead, and nothing in the product could express that.',
+          'I started with an audit of every email Noto sends and who receives it, and looked at how other products handle notification preferences. Two decisions came out of it. Settings live in one place, on the Email notifications page. And saving nothing changes nothing: an organization that never opens the page keeps exactly today’s behavior.'],
+        media: [
+          { src: IMG('noto', 'notifications-recipients-evolution.png'), cap: 'Four rounds of the same panel, from read-only badges to shipped' }] },
+      { h: 'Switches in the panel, checkboxes in the dialog',
+        p: ['In the panel, switches save the moment you flip them. In the session dialogs the same groups are checkboxes, because nothing sends until you confirm.',
+          'For whether a group starts ticked in the dialog, I mocked up three layouts. Jess, the team’s design engineer, and the team picked an indented row with no connecting line: with a line, the default read as a separate setting. A bare switch label reads as “always notified”, so every setting also says in one line what on and off mean.',
+          'The engineering made the design safe to ship. Before touching any logic I recorded who receives every email today in a test across 26 send paths. Then I moved recipient logic into one place with that test unchanged, and only then added the settings.'],
+        media: [
+          { src: IMG('noto', 'notifications-preselect-flat-vs-indent.png'), cap: 'Mockup: flat or indented? Indented shows what belongs to what' },
+          { video: IMG('noto', 'notifications-panel.mp4'), poster: IMG('noto', 'notifications-panel-poster.jpg'), maxW: 420, cap: 'Turning a group on reveals its “Selected by default” setting. Each change saves instantly' },
+          { video: IMG('noto', 'notifications-admins.mp4'), poster: IMG('noto', 'notifications-admins-poster.jpg'), maxW: 420, cap: 'Admins to notify: pick who always gets a copy' },
+          { video: IMG('noto', 'notifications-email-switch.mp4'), poster: IMG('noto', 'notifications-email-switch-poster.jpg'), cap: 'Each session email has its own recipients' },
+          { video: IMG('noto', 'notifications-dialog.mp4'), poster: IMG('noto', 'notifications-dialog-poster.jpg'), cap: 'Rescheduling a session: the email choices start from the panel’s defaults' },
+          { src: IMG('noto', 'notifications-cancel-dialog-shipped.png'), cap: 'The shipped cancel dialog, ticked from the panel’s defaults, with a link back to change them' }],
+        stat: ['26', 'send paths covered by a recipient test before any logic changed'] },
+      { h: 'Picking a time on a phone',
+        p: ['Picking a session time on a phone meant scrolling a list of 96 times. Before proposing anything I measured the old picker in phone emulation, and found a landscape bug on top of the scrolling.',
+          'I put the options side by side in one mockup, and the team chose wheels. On touch screens the time field now opens a bottom sheet with looping hour, minute and AM/PM wheels that snap into place. It switches on touch input rather than screen width, so a phone in landscape still gets it.'],
+        media: [
+          { src: IMG('noto', 'mobile-time-picker-options.png'), cap: 'Option mockup: today’s keyboard and list vs a bottom sheet' },
+          { video: IMG('noto', 'time-wheels.mp4'), poster: IMG('noto', 'time-wheels-poster.jpg'), cap: 'Hour and minute wheels loop and snap; the duration updates as you scroll' },
+          { video: IMG('noto', 'time-wheels-full.mp4'), poster: IMG('noto', 'time-wheels-full-poster.jpg'), maxW: 'calc(78vh * 780 / 1688)', cap: 'On phones, time fields open scroll wheels instead of a keyboard' },
+          { video: IMG('noto', 'date-picker.mp4'), poster: IMG('noto', 'date-picker-poster.jpg'), maxW: 'calc(78vh * 780 / 1688)', cap: 'Picking a day closes the date picker' }] },
+      { h: 'Seeing a tutor’s week',
+        p: ['A business with about twenty tutors books most sessions over the phone. It couldn’t go live without seeing one tutor’s availability across a month. I scoped v1 to the tutor’s working window, what they asked for, rather than computed free time.',
+          'I measured how much room a day cell has at each width before choosing label formats, so labels don’t wrap on some days and not others. One readability change caused an overlap in week view. My first fix grew over several review rounds until Dexter cut it back to a layout-only change. That became my rule: smallest fix first, and let the layout do the work before measuring anything.'],
+        media: [
+          { video: IMG('noto', 'calendar-tutor-hours.mp4'), poster: IMG('noto', 'calendar-tutor-hours-poster.jpg'), cap: 'Pick one tutor and the month shows her working hours, then the week shades her working window' },
+          { video: IMG('noto', 'calendar-hours-display.mp4'), poster: IMG('noto', 'calendar-hours-display-poster.jpg'), cap: 'Detailed or Compact: every block, or one span with a marker for breaks' },
+          { src: IMG('noto', 'calendar-week.png'), cap: 'Week view: hours under each day, and time outside the working window shaded' },
+          { src: IMG('noto', 'calendar-phone-month.png'), cap: 'The same month on a phone, hours under each date' }] },
+      { h: 'CRM automation',
+        p: ['My first project. Admins can give each CRM stage a checklist of tasks, and Noto creates them, assigned and dated, whenever a lead enters that stage, whether it’s dragged on the board, created by hand, or comes from a form or Zapier. I prototyped the settings first, a stage side sheet with an “N tasks” badge on each stage, before building it.',
+          'The tempting shortcut was to create tasks as whoever moved the lead. That fails for non-admins, credits the wrong person, and has no one to act as for forms and Zapier. Instead permissions are checked once, when an admin saves the template, and a task failure can never undo a lead move.',
+          'Separately, board columns now collapse in place to a narrow strip that keeps the pipeline order and counts visible, rather than hiding columns.'],
+        media: [
+          { src: IMG('noto', 'crm-prototype-sheet.png'), cap: 'Prototype: the stage sheet, with who does each task and when' },
+          { video: IMG('noto', 'crm-stage-templates.mp4'), poster: IMG('noto', 'crm-stage-templates-poster.jpg'), cap: 'Each stage can create tasks: who does it and when it’s due' },
+          { video: IMG('noto', 'crm-stage-tasks.mp4'), poster: IMG('noto', 'crm-stage-tasks-poster.jpg'), cap: 'A lead enters a stage and its tasks are created' },
+          { video: IMG('noto', 'crm-board-collapse.mp4'), poster: IMG('noto', 'crm-board-collapse-poster.jpg'), cap: 'Columns collapse in place and keep their counts' }] },
+      { h: 'Recurring tasks',
+        p: ['Businesses wanted tasks that come back on a schedule, like monthly progress reports or Friday attendance checks. I wrote the design rationale and the spec, and built a working prototype from the app’s real components to demo it.',
+          'Repeat lives on the task, next to its due date, with ready-made presets built from the due date and a plain-language summary of when the next one is due. Steve, a co-founder, built the shipped version, and it kept the repeat-on-the-task design, the presets and the summary line.'],
+        media: [{ pair: [{ src: IMG('noto', 'recurring-presets.png'), label: 'Prototype · Presets' }, { src: IMG('noto', 'recurring-custom.png'), label: 'Prototype · Custom' }], cap: 'From my prototype, before the shipped version. Presets built from the due date, and a custom repeat that previews the next three dates' }] },
+    ],
+    build: { h: 'How I worked',
+      p: ['I used Claude Code throughout. It let me prototype in the real product instead of a mockup tool, so feedback was on the actual interaction. It also ran Playwright checks on desktop and phone widths for every change, and turned review comments around the same day.',
+        'The faster loop meant more rounds of feedback per feature, not just faster typing.'],
+      stat: ['35', 'merged pull requests in two months'] },
+    learned: 'The thing I got better at was scope. Review kept cutting my plans back to the main path plus whatever keeps data safe, and writing the cut items down as follow-ups let a five-PR feature ship ahead of its date. I also learned to make the decision visible before the code, because a plan is a lot cheaper to correct than a diff.',
+  },
+
   'weather-viz': {
     title: 'Designing a 3D weather and flight tool with the scientists who use it',
     cover: { viz: 'wx-cover' },
@@ -2414,7 +2487,7 @@ function mediaHTMLcs(m) {
     <div class="cs-carbar"><figcaption>${m.carousel[0].cap}</figcaption><span class="cs-count">1 / ${m.carousel.length}</span>
       <button class="icon-btn lg i" data-car="-1" aria-label="Previous">${icon('arrow-right', 16)}</button><button class="icon-btn lg i" data-car="1" aria-label="Next">${icon('arrow-right', 16)}</button></div></figure>`;
   if (m.viz) return `<figure class="cs-fig"><div class="cs-frame rec-frame">${vizHTML(m.viz)}</div><figcaption>${m.cap ? m.cap + '. ' : ''}<span class="cs-rec">Recreation, made-up data</span></figcaption></figure>`;
-  if (m.video) return `<figure class="cs-fig"><div class="cs-frame"><video src="${m.video}" ${m.poster ? `poster="${m.poster}"` : ''} muted loop playsinline autoplay preload="metadata"></video></div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
+  if (m.video) return `<figure class="cs-fig"><div class="cs-frame"${m.maxW ? ` style="max-width:${typeof m.maxW === 'number' ? m.maxW + 'px' : m.maxW};margin-inline:auto"` : ''}><video src="${m.video}" ${m.poster ? `poster="${m.poster}"` : ''} muted loop playsinline autoplay preload="metadata"></video></div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
   if (m.pair) return `<figure class="cs-fig"><div class="cs-pair">${m.pair.map(x => `<div class="cs-pcol"><span class="cs-plabel">${x.label}</span><div class="cs-frame${/\.webp$/.test(x.src) ? ' bare' : ''}"><img src="${x.src}" alt="" loading="lazy"></div></div>`).join('')}</div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
   return `<figure class="cs-fig"><div class="cs-frame${/\.webp$/.test(m.src) ? ' bare' : ''}"><img src="${m.src}" alt="" loading="lazy"></div>${m.cap ? `<figcaption>${m.cap}${m.mid ? '. <span class="cs-rec">Recreation</span>' : ''}</figcaption>` : ''}</figure>`;
 }
