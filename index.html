@@ -429,36 +429,58 @@ html[data-view]:not([data-view="home"]).scrolled .wordmark{opacity:0!important;p
 body::before{content:'';position:fixed;left:0;right:0;top:0;height:110px;z-index:49;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(180deg,rgba(4,26,32,.8) 0%,rgba(4,26,32,.45) 55%,rgba(4,26,32,0) 100%)}
 html.scrolled:not([data-view="home"]) body::before{opacity:1}
 html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!important}
-.cs-view{padding-block:clamp(110px,14vh,150px) 0}
-.cs-head{max-width:1100px}
-.cs-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);text-decoration:none;margin-bottom:28px}
+.cs-view{--cs-top:clamp(72px,11svh,116px);padding-block:var(--cs-top) 0}
+.cs-hero{display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(16px,3svh,36px);height:calc(100svh - var(--cs-top) - 20px)}
+.cs-cover-slot{container-type:size;min-width:0}
+@media (max-aspect-ratio:3/4){
+  .cs-hero{height:auto}
+  .cs-cover-slot{container-type:normal}
+}
+.cs-head{max-width:none}
+.cs-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);text-decoration:none;margin-bottom:clamp(18px,3vw,28px)}
 .cs-back svg{transform:rotate(180deg)}
 .cs-back:hover{color:var(--ink)}
-.cs-org{margin:0 0 12px;font-size:14px;color:var(--ink-3)}
-.cs-head h1{margin:0;font:600 clamp(36px,4.6vw,68px)/1.02 var(--display);letter-spacing:-.025em;text-wrap:balance;max-width:20ch}
-.cs-cover{position:relative;margin-top:clamp(28px,4vw,48px);aspect-ratio:21/9;max-width:100%;border-radius:24px;overflow:hidden;background:#0a3540;box-shadow:0 40px 80px -40px rgba(0,14,18,.8)}
-.cs-cover>img,.cs-cover>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cs-head h1{margin:0;font:600 clamp(32px,3.6vw,54px)/1.08 var(--display);letter-spacing:-.025em;max-width:28ch;text-wrap:balance}
+.cs-cover{position:relative;width:min(100%,calc(100cqh * var(--cs-cover-ratio)));max-width:100%;margin-inline:auto;border-radius:24px;overflow:hidden;background:#0a3540;box-shadow:0 40px 80px -40px rgba(0,14,18,.8)}
+@media (max-aspect-ratio:3/4){.cs-cover{width:100%}}
+.cs-cover>img,.cs-cover>canvas{display:block;width:100%;height:auto}
 .cs-cover::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.35)}
-.cs-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px}
-.cs-meta span,.cs-glance span{display:block;font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.cs-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px;margin:clamp(24px,4vw,44px) 0 0;padding-top:16px;border-top:1px solid rgba(190,229,255,.22)}
+.cs-meta span,.cs-glance span{display:block;font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:7px}
 .cs-meta b{font-weight:500;font-size:15.5px;line-height:1.4;color:var(--ink)}
-.cs-glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12)}
-.cs-glance p{margin:0;font-size:17px;line-height:1.5;color:var(--ink-2)}
-.cs-glance div:last-child p{color:var(--ink)}
-.cs-note{margin:28px 0 0;font-size:14px;color:var(--sun);opacity:.85;max-width:none}
-.cs-body{display:grid;grid-template-columns:170px minmax(0,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(80px,9vw,130px)}
-.cs-index{position:sticky;top:120px;align-self:start;display:flex;flex-direction:column;gap:10px}
-.cs-index a{font-size:13px;line-height:1.35;color:var(--ink-3);text-decoration:none;transition:color .3s;padding-left:12px;border-left:1px solid rgba(255,255,255,.12)}
-.cs-index a.on{color:var(--ink);border-color:var(--glacier)}
-.cs-secs{display:flex;flex-direction:column;gap:clamp(90px,10vw,150px)}
-.cs-sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,4vw,64px);align-items:start}
-.cs-text{position:sticky;top:120px}
-.cs-text h2{margin:0 0 16px;font:500 clamp(24px,2.2vw,32px)/1.12 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.cs-glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(24px,4vw,56px);margin-top:clamp(34px,6vw,72px)}
+.cs-glance>div{padding-top:17px;background:linear-gradient(90deg,rgba(174,245,246,.68),rgba(190,229,255,.24) 58%,transparent) top left/100% 1px no-repeat}
+.cs-glance span{color:var(--glacier);margin-bottom:9px}
+.cs-glance p{margin:0;max-width:38ch;font-size:clamp(16px,1.45vw,18px);font-weight:500;line-height:1.55;color:var(--ink);text-shadow:0 1px 8px rgba(4,26,32,.65)}
+.cs-note{margin:16px 0 0;font-size:14px;color:var(--sun);max-width:none}
+.cs-body{margin-top:clamp(44px,6vw,76px)}
+
+
+
+
+
+
+.cs-secs{display:flex;flex-direction:column}
+.cs-sec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start;scroll-margin-top:96px}
+
+.cs-secs > *{border-top:1px solid rgba(255,255,255,.14);padding-block:clamp(24px,4vw,52px)}
+.cs-sec:not(:has(.cs-media > *)){grid-template-columns:minmax(0,1fr)}
+.cs-sec .cs-media:empty{display:none}
+.cs-text :last-child{margin-bottom:0}
+@media (prefers-reduced-motion:no-preference){
+  .cs-reveal{transition:opacity 1050ms cubic-bezier(.35,.12,.3,1),transform 1050ms cubic-bezier(.22,1,.36,1)}
+  .cs-reveal-pending:not(:focus-within){opacity:0;transform:translateY(28px)}
+}
+@media print{
+  .cs-reveal{opacity:1!important;transform:none!important}
+}
+.cs-text{min-width:0;max-width:48ch}
+.cs-text h2{margin:0 0 10px;font:500 clamp(23px,2vw,30px)/1.16 var(--display);letter-spacing:-.015em;text-wrap:pretty}
 .cs-text p{margin:0 0 14px;font-size:16.5px;line-height:1.6;color:var(--ink-2)}
 .cs-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.cs-media{display:flex;flex-direction:column;gap:clamp(28px,3vw,44px)}
+.cs-media{min-width:0;display:flex;flex-direction:column;gap:clamp(16px,2.5vw,30px)}
 .cs-fig{margin:0}
-.cs-frame{position:relative;border-radius:18px;overflow:hidden;background:rgba(3,22,26,.55);display:flex;justify-content:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 30px 60px -36px rgba(0,14,18,.8)}
+.cs-frame{position:relative;border-radius:18px;overflow:hidden;display:flex;justify-content:center}
 .cs-fig{display:flex;flex-direction:column;align-items:flex-start}
 .cs-frame{width:fit-content;max-width:100%}
 .cs-frame img,.cs-frame video{display:block;max-width:100%;max-height:78vh;width:auto;height:auto}
@@ -467,8 +489,9 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
 .cs-frame:has(video),.rec-frame{width:100%}
 .cs-pair .cs-frame{width:fit-content;max-width:100%}
 .cs-pair .cs-frame.bare{justify-content:center}
-.cs-frame video{width:100%}
-.cs-fig figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-3)}
+.cs-frame img,.cs-frame video{border-radius:inherit}
+.cs-fig figcaption{margin-top:10px;font-size:16px;line-height:1.45;color:var(--ink)}
+.cs-fig:has(> .cs-frame > video) > figcaption{align-self:center;text-align:center}
 .cs-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .cs-pair .cs-frame{align-items:center}
 .cs-pcol{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -502,12 +525,21 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
 .cs-quote{margin:0;max-width:760px}
 .cs-quote blockquote{margin:0;font:500 clamp(24px,2.4vw,34px)/1.25 var(--display);letter-spacing:-.01em;color:var(--ink)}
 .cs-quote figcaption{margin-top:14px;font-size:14px;color:var(--ink-3)}
+.cs-more{display:block}
+.cs-more h2{margin:0 0 28px;font:500 clamp(24px,2.2vw,32px)/1.12 var(--display);letter-spacing:-.015em}
+.cs-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,44px)}
+.cs-card{min-width:0;padding:clamp(14px,2vw,22px);border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(3,22,26,.36)}
+.cs-card .cs-media{margin-top:16px}
+.cs-card .cs-frame{max-width:100%}
+@media (max-width:660px){.cs-mini{grid-template-columns:minmax(0,1fr)}}
+.cs-card h3{margin:0 0 8px;font:500 22px/1.25 var(--display);letter-spacing:-.01em}
+.cs-card p{margin:0;max-width:62ch;font-size:16.5px;line-height:1.6;color:var(--ink-2)}
 .cs-learned{max-width:760px}
 .cs-learned h2{margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .cs-learned p{margin:0;font-size:clamp(19px,1.6vw,23px);line-height:1.5;color:var(--ink)}
-.cs-next{display:flex;flex-direction:column;gap:6px;margin-top:clamp(100px,11vw,160px);padding-block:40px;text-decoration:none;border-top:1px solid rgba(255,255,255,.12)}
+.cs-next{display:flex;flex-direction:column;gap:6px;margin-top:clamp(34px,6vw,80px);padding-block:28px 40px;text-decoration:none;border-top:1px solid rgba(255,255,255,.12)}
 .cs-next span{font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.cs-next b{font:600 clamp(32px,4vw,56px)/1.05 var(--display);letter-spacing:-.02em;color:var(--ink);transition:color .3s}
+.cs-next b{font:600 clamp(26px,3vw,42px)/1.1 var(--display);letter-spacing:-.02em;color:var(--ink);transition:color .3s}
 .cs-next em{font-style:normal;font-size:14px;color:var(--ink-3)}
 .cs-next:hover b{color:var(--glacier)}
 /* recreations */
@@ -570,19 +602,21 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
 .rt-a i{font-style:normal;font-size:11px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.08)}
 .rt-a i.dis{opacity:.3;text-decoration:line-through}
 @media (max-width:900px){
-  .cs-body{grid-template-columns:minmax(0,1fr)}
-  .cs-index{display:none}
   .cs-sec{grid-template-columns:minmax(0,1fr)}
-  .cs-text{position:static}
   .cs-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cs-glance{grid-template-columns:minmax(0,1fr)}
-  .cs-cover{aspect-ratio:4/3}
+  .cs-cover{border-radius:16px}
   .rec-frame{aspect-ratio:auto;min-height:260px}
   .rec{padding:14px;flex-wrap:wrap}
   .rd-kpis{grid-template-columns:repeat(2,1fr)}
   .rt-h,.rt-r{grid-template-columns:1.4fr .9fr 1.6fr}
   .rt-h span:nth-child(3),.rt-r span:nth-child(3){display:none}
 }
+@media (max-width:660px){
+  .cs-glance{grid-template-columns:minmax(0,1fr)}
+  .cs-glance p{max-width:none}
+
+}
+
 </style>
 </head>
 <body>
@@ -616,8 +650,8 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
           <h1 class="hero-title" id="heroTitle"><span class="hw">Product</span> <span class="hw">Designer</span> <span class="hw">who</span> <span class="hw">builds.</span></h1>
         </div>
         <div class="hero-foot">
-          <p class="lead">Every project starts as a drop. I design it and ship it.</p>
-          <p class="meta">Boston · Open to full-time from January 2027</p>
+          <p class="lead">I design and build products people use at work.</p>
+          <p class="meta">Based in Connecticut · Open to full-time roles in NYC and Connecticut starting January 2027</p>
         </div>
       </div>
 
@@ -651,7 +685,7 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
 <section class="view view-page" data-view="work" id="work" hidden>
   <div class="wrap">
     <h1 class="page-title">Work</h1>
-    <p class="page-sub">Nine projects, from a contract and two co-ops to things I built on my own.</p>
+    <p class="page-sub">Ten projects, from a contract and two co-ops to things I built on my own.</p>
     <div class="all-grid" id="allGrid" data-spec="Framer · CMS collection · all projects"></div>
   </div>
 <footer class="wrap site-footer"><span>Nicolò Lagravinese, 2026</span><span class="foot-links"><a href="#contact">Email</a><a href="https://www.linkedin.com/in/nicolo-lagravinese/" target="_blank" rel="noopener">LinkedIn</a><a href="Nicolo_Lagravinese_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span></footer>
@@ -733,7 +767,7 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
   <div style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap"><span class="beat" id="beat" aria-live="off" style="padding:0;min-width:0">Now <b>Hero</b></span><button class="btn sm lg i" id="tSolid" aria-pressed="false" style="margin-left:auto">Reduce transparency</button></div>
   <ol>
     <li><span>0 to 10</span><div><b>Hero</b>The soft glass cube bends the headline. The covers sweep in from the right as the text fades.</div></li>
-    <li><span>10 to 70</span><div><b>Ring</b>Five covers on the inside of a big cylinder, camera inside it. The ring follows a smoothed scroll, slows near each project and gently settles on the nearest one when you stop. The object sits on the front cover’s corner, morphs per project and bends the cover behind it.</div></li>
+    <li><span>10 to 70</span><div><b>Ring</b>Featured covers on the inside of a big cylinder, camera inside it. The ring follows a smoothed scroll, slows near each project and gently settles on the nearest one when you stop. The object sits on the front cover’s corner, morphs per project and bends the cover behind it.</div></li>
     <li><span>70 to 90</span><div><b>Land</b>Covers flatten and settle into the Work grid one by one. The object turns back into the soft cube and floats into the nav.</div></li>
     <li><span>after</span><div><b>Page</b>The grid, then About with contact at the end. The docked cube is a home button.</div></li>
   </ol>
@@ -792,12 +826,18 @@ function hydrateIcons(root = document) {
 /* ---------- content ---------- */
 const CS = id => `#${id}`;
 const PROJECTS = [
-  { id: 'noto', title: 'Noto', org: 'Noto', year: '2026', role: 'Design Engineer · Design + Full-Stack', acc: '#b69dff', img: 'img/cs/noto/noto-hero.jpg', pos: [.5, .5],
-    sub: 'Product design and engineering for a scheduling platform used by tutoring and lesson businesses.',
-    hi: ['Led the Notification Center: an audit of every email the product sends, layout options reviewed with the team’s design engineer, and a settings page where admins choose who gets each session email.',
-      'Touch-first interactions: a scroll-wheel time picker for phones, chosen from a side-by-side mockup, and CRM board columns that collapse in place.',
-      '35 merged pull requests in Next.js, TypeScript and Postgres, each checked with Playwright on desktop and phone widths.'],
-    tags: ['Product Design', 'Next.js', 'TypeScript', 'Postgres', 'Tailwind', 'Playwright'] },
+  { id: 'noto', title: 'Notification Center', org: 'Noto', year: '2026', role: 'Design Engineer · Design + Full-Stack', acc: '#b69dff', img: 'img/cs/noto/noto-hero.jpg', pos: [.5, .5],
+    sub: 'Letting tutoring businesses decide who hears about every session change.',
+    hi: ['Audited every email the product sends, mocked up the options with the team\u2019s design engineer, and shipped a settings page where admins choose who gets each session email.',
+      'Switches that save instantly in settings, checkboxes that wait for Confirm in the session dialogs.',
+      'Also at Noto: a tutor-hours calendar view, CRM stage tasks, and a recurring-tasks design a co-founder shipped.'],
+    tags: ['Product Design', 'Next.js', 'TypeScript', 'Postgres', 'Playwright'] },
+  { id: 'noto-mobile', title: 'Scheduling on a Phone', org: 'Noto', year: '2026', role: 'Design Engineer · Interaction + Frontend', acc: '#8fd3c8', img: 'img/cs/noto/mobile-hero.jpg', pos: [.5, .5],
+    sub: 'Making a desktop scheduling app work for a customer who runs it from their phone.',
+    hi: ['Found the cause of each mobile problem before choosing a fix, and shipped five changes in a week.',
+      'Stopped iPhone zoom-on-type while keeping pinch-zoom for accessibility, instead of locking the viewport.',
+      'Scroll-wheel time picker, chosen from a side-by-side mockup and checked on a real iPhone.'],
+    tags: ['Interaction Design', 'Mobile', 'Accessibility', 'React', 'Tailwind'] },
   { id: 'weather-viz', title: 'Weather & Flight Visualization', org: 'GE Aerospace', year: '2026', role: 'UX Design & Frontend', acc: '#7fb6ff', viz: 'globe',
     sub: 'A real-time 3D weather and flight visualization tool for domain scientists and aviation partners.',
     hi: ['Facilitated 12 user research sessions over 3 months with domain scientists and aviation partners, directly shaping color gradients and legends, wind barbs, and a dedicated demo mode.',
@@ -848,7 +888,8 @@ const PROJECTS = [
     tags: ['React', 'Three.js', 'Tailwind', 'Framer Motion'] },
 ];
 const SHORT = {
-  'noto': ['Product design for a scheduling platform, request to shipped code', ['Led the Notification Center from audit to launch.', '35 merged pull requests, each from a customer request.']],
+  'noto': ['Who hears about every session change', ['Audit to shipped settings page.', 'Designed with the team\u2019s design engineer.']],
+  'noto-mobile': ['A desktop app made to work on a phone', ['A time picker built for touch.', 'Kept pinch-zoom for accessibility.']],
   'weather-viz': ['3D weather and flight visualization for aviation scientists', ['Ran 12 research sessions with scientists and aviation partners over 3 months.', 'Designed the compare mode and a two-tier layer system for power users.']],
   'signpost': ['Emissions planning for airline fleets', ['Designed every primary page in Figma, then built them in Vue.', 'Cut revision rounds from 3 or 4 down to 1 or 2 with an AI-assisted mockup-to-code flow.']],
   'mission-control': ['A live global dashboard for executive factory tours', ['Owned design, data wiring and deployment end to end.', 'Now installed permanently in Tulip’s Mission Control room.']],
@@ -859,7 +900,17 @@ const SHORT = {
   'portfolio': ['A portfolio that turns into each project', ['One glass object you turn and open, with an accessible fallback.', 'Cut every feature that read as generic after a self-review.']],
 };
 PROJECTS.forEach(p => { [p.line, p.hi2] = SHORT[p.id]; });
-const FEAT = PROJECTS.slice(0, 5), MORE = PROJECTS.slice(5);
+const LIQUID_FORMS = {
+  'weather-viz': { id: 1, label: 'Wing in a wind tunnel', yaw: .12 },
+  signpost: { id: 2, label: 'Signpost' },
+  'mission-control': { id: 3, label: 'Ripples', pitch: .38 },
+  'jewelry-crm': { id: 4, label: 'Ring and pear stone' },
+  'nurture-nest': { id: 5, label: 'Nest and egg', pitch: .42 },
+  noto: { id: 6, label: 'Notification bell', yaw: .55 },
+};
+const FEAT = PROJECTS.filter(p => LIQUID_FORMS[p.id]);
+const DROP = { id: 0, label: 'Drop' };
+const featuredForm = i => LIQUID_FORMS[FEAT[i].id];
 const byId = id => PROJECTS.find(p => p.id === id);
 
 /* ---------- stand-in covers for internal GE work (canvas, shared by DOM and the cube) ---------- */
@@ -1427,7 +1478,7 @@ setFlat(); narrowMQ.addEventListener('change', () => { setFlat(); gl?.drawText()
 /* ---------- scroll targets ---------- */
 const story = $('#story'), stage = $('#stage'), heroCopy = $('#heroCopy');
 const PH = { hero: .10, turn: .70, square: .78, unfold: .88 };
-const STEP = .14;
+const STEP = (PH.turn - PH.hero - .04) / Math.max(FEAT.length - 1, 1);
 const storyY = u => story.offsetTop + u * (story.offsetHeight - innerHeight);
 const go = y => scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
 const goFace = i => FLAT ? openSheet(FEAT[i], fcards[i]) : go(storyY(PH.hero + i * STEP));
@@ -1590,9 +1641,17 @@ float form(float id, vec3 p){
       q.xy = r2((mod(fi, 2.) * 2. - 1.) * .2) * q.xy; q.yz = r2((fi - 1.5) * .14) * q.yz;
       d = smin(d, sdTorus(q, vec2(.36 + fi * .12, .042)), .02); }
     return smin(d, sdRoundCone(p - vec3(0., -.3, 0.), .27, .1, .24), .03); }
-  float d = sdRB(p, vec3(1.02, .44, .13), .13);
-  d = smin(d, length(p - vec3(-.68, -.06, .14)) - .17, .1);
-  return smin(d, length(p - vec3(.68, -.06, .14)) - .17, .1);
+  // 6 · Notification Center: a hollow bell with a droplet clapper and two ringing arcs
+  vec3 q = p; q.xy = r2(.17) * q.xy;
+  float body = sdRoundCone(q - vec3(0., -.24, 0.), .51, .24, .67);
+  float cavity = sdRoundCone(q - vec3(0., -.35, 0.), .44, .16, .69);
+  float bell = smax(body, -cavity, .035);
+  bell = smin(bell, sdTorus(q - vec3(0., -.32, 0.), vec2(.48, .052)), .04);
+  float clapper = sdRoundCone(q - vec3(0., -.65, 0.), .13, .045, .32);
+  vec2 wave = vec2(abs(q.x), q.y - .34);
+  float arcs = length(vec2(length(wave) - .76, q.z)) - .031;
+  arcs = max(arcs, abs(wave.y) - .24);
+  return min(min(bell, clapper), arcs);
 }
 
 float map(vec3 pw){
@@ -1860,7 +1919,6 @@ const wpp = () => (2 * gl.camZ * gl.tanH) / innerHeight;
 const toWorld = (x, y, out) => { const k = wpp(); return out.set((x - innerWidth / 2) * k, -(y - innerHeight / 2) * k, 0); };
 const toScreen = v => { const p = v.clone().project(gl.bgCam); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight]; };
 const rotM4 = new THREE.Matrix4(), eTmp = new THREE.Euler(), vC = new THREE.Vector3(), vTmp = new THREE.Vector3();
-const FORMS = ['Drop', 'Wing in a wind tunnel', 'Signpost', 'Ripples', 'Ring and pear stone', 'Nest and egg', 'Handheld'];
 const N = FEAT.length, RING_R = 6;
 let box = null, wobV = 0, wobPrev = 0, yawAcc = 0, us = 0, hoverCover = -1;
 const quads = [];   // screen-space corners of each cover, for clicks
@@ -1871,7 +1929,7 @@ cubeBtn.addEventListener('pointerleave', () => hovering = false);
 cubeBtn.addEventListener('click', () => {
   if (!box) return;
   if (box.phase === 'turn') openSheet(FEAT[curFace], coverHit);
-  else FLAT ? openSheet(FEAT[box.form ? box.form - 1 : 0], cubeBtn) : goFace(0);
+  else FLAT ? openSheet(box.project ?? FEAT[0], cubeBtn) : goFace(0);
 });
 cubeBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cubeBtn.click(); } });
 
@@ -1913,7 +1971,7 @@ function frame(now) {
   }
 
   const a = sm(.02, PH.hero, us);
-  const kl = clamp((us - PH.hero) / STEP, 0, N - 1), kf = Math.floor(Math.min(kl, N - 1.0001)), fr = kl - kf;
+  const kl = clamp((us - PH.hero) / STEP, 0, N - 1), kf = Math.floor(kl), fr = kl - kf;
   const kk = Math.min(kf + fr - Math.sin(fr * Math.PI * 2) / (Math.PI * 2) * .6, N - 1);   // eased stair: slows near each project, never stops
   const land = sm(PH.turn, PH.unfold, us);
   const dock = VIEW === 'contact' || VIEW === 'about' ? 0 : VIEW !== 'home' ? 1 : FLAT ? sm(0, 220, sy - heroCopy.offsetHeight * .6) : sm(PH.square, PH.unfold + .02, us);
@@ -2012,12 +2070,12 @@ function frame(now) {
   const cornerX = Math.min(W / 2 + cw / k_ / 2 + osz * .02, W - osz * .42), cornerY = H * .45 + ch / k_ / 2 - osz * .2;
   const spot = { x: cornerX, y: cornerY };
 
-  let ox, oy, spx, FA = 0, FB = 0, mix = 0, alpha = 1, form = 0;
+  let ox, oy, spx, from = DROP, to = DROP, mix = 0, alpha = 1;
   let sway = Math.sin(t * .35) * .5, pitch = .2 + Math.sin(t * .5) * .05;
   yawAcc += dt * (menuOpen ? 2.4 : .6) * dock;
   if (VIEW === 'about') {
     const pr = $('#aboutPortrait').getBoundingClientRect(), cs = clamp(pr.width * .46, 130, 280);
-    ox = pr.right - cs * .42; oy = pr.bottom - cs * .5; spx = cs * pop; FA = FB = 0; mix = 0; box = null;
+    ox = pr.right - cs * .42; oy = pr.bottom - cs * .5; spx = cs * pop; box = null;
     const bm = gl.aboutBgMesh, br = $('.about-bg').getBoundingClientRect();
     toWorld(br.left + br.width / 2, br.top + br.height / 2, bm.position); bm.position.z = -.01; bm.scale.set(br.width * k_, br.height * k_, 1);
     bm.material.uniforms.uA.value = br.width / Math.max(br.height, 1);
@@ -2027,28 +2085,32 @@ function frame(now) {
     const im = pm.material.uniforms.uT.value.image; if (im && im.width) pm.material.uniforms.uI.value = im.width / im.height;
   } else if (VIEW === 'contact') {
     const cs = clamp(Math.min(W * .26, H * .5), 170, 440), edge = parseFloat(getComputedStyle($('.contact-wrap')).paddingLeft) || 48;
-    ox = W > 900 ? W - edge - cs * .55 : W - cs * .45; oy = W > 900 ? H * .7 : H * .2; spx = cs * pop; FA = FB = 0; mix = 0; box = null;
+    ox = W > 900 ? W - edge - cs * .55 : W - cs * .45; oy = W > 900 ? H * .7 : H * .2; spx = cs * pop; box = null;
   } else if (FLAT && dock <= 0) {
     const cyc = RM ? 0 : Math.max(0, t - 2.2) / 3.2, i = Math.floor(cyc) % (N + 1);
-    FA = i; FB = (i + 1) % (N + 1); mix = RM ? 0 : sm(.62, 1, cyc - Math.floor(cyc)); form = mix > .5 ? FB : FA;
+    const next = (i + 1) % (N + 1);
+    from = i ? featuredForm(i - 1) : DROP;
+    to = next ? featuredForm(next - 1) : DROP;
+    mix = RM ? 0 : sm(.62, 1, cyc - Math.floor(cyc));
+    const shown = mix > .5 ? next : i;
     ox = hero.x; oy = hero.y; spx = hero.s * pop;
     sway += mouse.x * .5 + Math.sin(mix * Math.PI) * .8; pitch += mouse.y * .25;
-    box = { x: ox, y: oy, s: hero.s, phase: 'hero', form };
+    box = { x: ox, y: oy, s: hero.s, phase: 'hero', project: FEAT[shown - 1], form: mix > .5 ? to : from };
   } else if (FLAT) {
     ox = slot.x; oy = slot.y; spx = slot.s; alpha = dock; box = null;
   } else {
-    if (us < PH.hero) { FA = 0; FB = 1; mix = a; }
-    else if (us < PH.turn) { FA = kf + 1; FB = Math.min(kf + 2, N); mix = kf >= N - 1 ? 0 : sm(.3, .7, kk - kf); }
-    else { FA = N; FB = 0; mix = sm(PH.turn, PH.square, us); }
+    if (us < PH.hero) { to = featuredForm(0); mix = a; }
+    else if (us < PH.turn) { from = featuredForm(kf); to = featuredForm(Math.min(kf + 1, N - 1)); mix = kf >= N - 1 ? 0 : sm(.3, .7, kk - kf); }
+    else { from = featuredForm(N - 1); mix = sm(PH.turn, PH.square, us); }
     ox = lerp(lerp(hero.x, spot.x, a), slot.x, dock); oy = lerp(lerp(hero.y, spot.y, a), slot.y, dock);
     spx = lerp(lerp(hero.s, osz, a), slot.s, dock) * pop;
     sway += (mouse.x * .5 + Math.sin(mix * Math.PI) * .9) * (1 - dock); pitch += mouse.y * .25 * (1 - dock);
     pitch = lerp(pitch, .45, dock);
     box = us < PH.turn ? { x: ox, y: oy, s: spx, phase: us < PH.hero ? 'hero' : 'turn' } : null;
   }
-  const FP = [0, 0, 0, .38, 0, .42, 0], FY = [1, .12, 1, 1, 1, 1, 1];
-  pitch += lerp(FP[FA] || 0, FP[FB] || 0, mix) * (1 - dock);
-  const yawK = lerp(FY[FA] ?? 1, FY[FB] ?? 1, mix);
+  const FA = from.id, FB = to.id;
+  pitch += lerp(from.pitch ?? 0, to.pitch ?? 0, mix) * (1 - dock);
+  const yawK = lerp(from.yaw ?? 1, to.yaw ?? 1, mix);
   const yaw = sway * yawK * (1 - dock) + yawAcc;
   const S = spx * .42 * k_;
   toWorld(ox, oy, vC); vC.z = .02; L.uC.value.copy(vC); L.uS.value = Math.max(S, 1e-4);
@@ -2078,11 +2140,12 @@ function frame(now) {
   const active = !FLAT && us > .06 && us < PH.turn;
   accTarget.set(active ? FEAT[curFace].acc : '#8fe3e0');
   accent.lerp(accTarget, Math.min(dt * 2.5, 1)); gl.shared.uAccent.value.copy(accent);
-  const fi = FLAT ? (box?.form || 0) : us < PH.hero ? (a > .5 ? 1 : 0) : us < PH.turn ? curFace + 1 : 0;
-  tintTarget.set(fi > 0 && fi <= N ? FEAT[fi - 1].acc : '#bfeeea').lerp(WHITE, .25);
+  const tintedProject = FLAT ? box?.project
+    : us < PH.hero ? (a > .5 ? FEAT[0] : null) : us < PH.turn ? FEAT[curFace] : null;
+  tintTarget.set(tintedProject?.acc ?? '#bfeeea').lerp(WHITE, .25);
   tint.lerp(tintTarget, Math.min(dt * 3, 1)); L.uTint.value.copy(tint);
-  if (FLAT) beatEl.textContent = 'Flat · ' + FORMS[box?.form || 0];
-  else if (us >= PH.hero && us < PH.turn) beatEl.textContent += ' · ' + FORMS[curFace + 1];
+  if (FLAT) beatEl.textContent = 'Flat · ' + (box?.form ?? DROP).label;
+  else if (us >= PH.hero && us < PH.turn) beatEl.textContent += ' · ' + featuredForm(curFace).label;
 
   if (box && sheet.hidden) {
     const s = box.s * .8;
@@ -2097,351 +2160,274 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 /* =====================================================================
-   Case studies. One template, eight projects.
-   Shape: cover, title, facts, at a glance (problem, what I did, result),
-   three or four decisions, how it's built, what I'd take forward.
+   Case studies. Summary, selected decisions, and outcomes.
    ===================================================================== */
-const IMG = (p, f) => `img/cs/${p}/${f}`;
+const IMG = (project, file) => `img/cs/${project}/${file}`;
 const CASES = {
   noto: {
-    title: 'Designing and building product for a scheduling platform, from customer request to shipped code',
-    cover: { src: IMG('noto', 'noto-hero.jpg'), pos: '50% 50%' },
-    meta: [['Role', 'Design engineer, contract'], ['Team', 'Embedded with the team, 1:1s with my mentor and standups'], ['Timeline', 'October to November 2026, about 30 hours a week'], ['Built with', 'Next.js, TypeScript, Postgres, Tailwind, Playwright']],
+    title: 'Letting tutoring businesses decide who hears about every session change',
+    cover: { src: IMG('noto', 'noto-hero.jpg'), width: 2400, height: 1350 },
+    meta: [['Role', 'Design engineer, contract'], ['Team', 'Product Design and Engineering'], ['Contract dates', 'Oct–Nov 2026'], ['Built with', 'Next.js, TypeScript, Postgres, Tailwind, Playwright']],
     glance: [
-      ['Problem', 'Tutoring and lesson businesses kept asking for things the product couldn’t do, often things blocking them, like choosing who gets each session email.'],
-      ['What I did', 'Took each request from an audit and a mockup of the options to built, reviewed code: email notifications, a phone time picker, the calendar and CRM automation.'],
-      ['Result', '35 merged pull requests, each from a customer request and each through code review.'],
+      ['Problem', 'Every session email went to a fixed set of people. One business needed families left out and specific admins added, and the product had no way to say that.'],
+      ['What I did', 'Audited every email the product sends, mocked up the options with the team, then designed and built the settings page and the session dialogs.'],
+      ['Result', 'Admins now choose who gets each session email. Businesses that never open the page see no change.'],
     ],
     sections: [
-      { h: 'Email notifications',
-        p: ['Noto runs the day for tutoring and lesson businesses: sessions on a calendar, families and instructors, billing, and a CRM for new leads. I joined a small team as a design engineer, so I owned features end to end. Dexter, a founding engineer, was my mentor and reviewed every pull request.',
-          'The biggest project. Who got each session email (created, rescheduled, cancelled) was hard-coded, separately for every email. One business wanted families to stop getting them and a set list of admins to get them instead, and nothing in the product could express that.',
-          'I started with an audit of every email Noto sends and who receives it, and looked at how other products handle notification preferences. Two decisions came out of it. Settings live in one place, on the Email notifications page. And saving nothing changes nothing: an organization that never opens the page keeps exactly today’s behavior.'],
+      { h: 'Settings in one place, defaults unchanged',
+        p: ['I brought an audit of every email and its recipients to kickoff. It helped us agree on one settings page for session emails and preserve each organization’s existing recipients until an admin changed a setting.',
+          'That gave admins control without changing email behavior for everyone at rollout.'],
         media: [
-          { src: IMG('noto', 'notifications-recipients-evolution.png'), cap: 'Four rounds of the same panel, from read-only badges to shipped' }] },
-      { h: 'Switches in the panel, checkboxes in the dialog',
-        p: ['In the panel, switches save the moment you flip them. In the session dialogs the same groups are checkboxes, because nothing sends until you confirm.',
-          'For whether a group starts ticked in the dialog, I mocked up three layouts. Jess, the team’s design engineer, and the team picked an indented row with no connecting line: with a line, the default read as a separate setting. A bare switch label reads as “always notified”, so every setting also says in one line what on and off mean.',
-          'The engineering made the design safe to ship. Before touching any logic I recorded who receives every email today in a test across 26 send paths. Then I moved recipient logic into one place with that test unchanged, and only then added the settings.'],
+          { src: IMG('noto', 'notifications-recipients-evolution.png'), cap: 'From read-only to configurable preferences' }] },
+      { h: 'Switches save, checkboxes wait',
+        p: ['I used Claude Code to build the demo in Noto itself. In one design review, we agreed that admins would set defaults on the Notifications page and staff would choose who to email for the current change in the dialog.',
+          'Settings switches save immediately. The dialog starts from those defaults, and its checkboxes apply only when staff confirm the reschedule.'],
         media: [
-          { src: IMG('noto', 'notifications-preselect-flat-vs-indent.png'), cap: 'Mockup: flat or indented? Indented shows what belongs to what' },
-          { video: IMG('noto', 'notifications-panel.mp4'), poster: IMG('noto', 'notifications-panel-poster.jpg'), maxW: 420, cap: 'Turning a group on reveals its “Selected by default” setting. Each change saves instantly' },
-          { video: IMG('noto', 'notifications-admins.mp4'), poster: IMG('noto', 'notifications-admins-poster.jpg'), maxW: 420, cap: 'Admins to notify: pick who always gets a copy' },
-          { video: IMG('noto', 'notifications-email-switch.mp4'), poster: IMG('noto', 'notifications-email-switch-poster.jpg'), cap: 'Each session email has its own recipients' },
-          { video: IMG('noto', 'notifications-dialog.mp4'), poster: IMG('noto', 'notifications-dialog-poster.jpg'), cap: 'Rescheduling a session: the email choices start from the panel’s defaults' },
-          { src: IMG('noto', 'notifications-cancel-dialog-shipped.png'), cap: 'The shipped cancel dialog, ticked from the panel’s defaults, with a link back to change them' }],
-        stat: ['26', 'send paths covered by a recipient test before any logic changed'] },
-      { h: 'Picking a time on a phone',
-        p: ['Picking a session time on a phone meant scrolling a list of 96 times. Before proposing anything I measured the old picker in phone emulation, and found a landscape bug on top of the scrolling.',
-          'I put the options side by side in one mockup, and the team chose wheels. On touch screens the time field now opens a bottom sheet with looping hour, minute and AM/PM wheels that snap into place. It switches on touch input rather than screen width, so a phone in landscape still gets it.'],
+          { video: IMG('noto', 'proto-nc-demo.mp4'), poster: IMG('noto', 'proto-nc-demo-poster.jpg'), controls: true, cap: 'The demo branch, before the design meeting' },
+          { pair: [
+            { src: IMG('noto', 'notifications-panel-poster.jpg'), label: 'Saved preferences' },
+            { src: IMG('noto', 'notifications-dialog-poster.jpg'), label: 'One session' },
+          ], cap: 'The shipped controls in each context' }] },
+      { h: 'Showing what belongs to what',
+        p: ['I put three layouts side by side for the team to try. We chose the closer spacing and an indented row under each recipient group. The connecting line made the default look like a separate setting, so we dropped it before shipping.'],
         media: [
-          { src: IMG('noto', 'mobile-time-picker-options.png'), cap: 'Option mockup: today’s keyboard and list vs a bottom sheet' },
-          { video: IMG('noto', 'time-wheels.mp4'), poster: IMG('noto', 'time-wheels-poster.jpg'), cap: 'Hour and minute wheels loop and snap; the duration updates as you scroll' },
-          { video: IMG('noto', 'time-wheels-full.mp4'), poster: IMG('noto', 'time-wheels-full-poster.jpg'), maxW: 'calc(78vh * 780 / 1688)', cap: 'On phones, time fields open scroll wheels instead of a keyboard' },
-          { video: IMG('noto', 'date-picker.mp4'), poster: IMG('noto', 'date-picker-poster.jpg'), maxW: 'calc(78vh * 780 / 1688)', cap: 'Picking a day closes the date picker' }] },
-      { h: 'Seeing a tutor’s week',
-        p: ['A business with about twenty tutors books most sessions over the phone. It couldn’t go live without seeing one tutor’s availability across a month. I scoped v1 to the tutor’s working window, what they asked for, rather than computed free time.',
-          'I measured how much room a day cell has at each width before choosing label formats, so labels don’t wrap on some days and not others. One readability change caused an overlap in week view. My first fix grew over several review rounds until Dexter cut it back to a layout-only change. That became my rule: smallest fix first, and let the layout do the work before measuring anything.'],
+          { video: IMG('noto', 'proto-preselect-options.mp4'), poster: IMG('noto', 'proto-preselect-options-poster.jpg'), controls: true, cap: 'Comparing layouts for Selected by default' }] },
+      { h: 'Safe to ship',
+        p: ['Before changing who gets any email, I wrote a test that records today’s recipients on every send path. Then I rebuilt the logic underneath it without that test changing.'],
+        stat: ['26', 'send paths checked before any logic changed'] },
+      { h: 'Also at Noto: one tutor’s month',
+        p: ['A business that books by phone needed one tutor’s hours across a whole month. I added them to the month and week views.'], // [check] say "before it could go live" only if that's still how you'd put it
         media: [
-          { video: IMG('noto', 'calendar-tutor-hours.mp4'), poster: IMG('noto', 'calendar-tutor-hours-poster.jpg'), cap: 'Pick one tutor and the month shows her working hours, then the week shades her working window' },
-          { video: IMG('noto', 'calendar-hours-display.mp4'), poster: IMG('noto', 'calendar-hours-display-poster.jpg'), cap: 'Detailed or Compact: every block, or one span with a marker for breaks' },
-          { src: IMG('noto', 'calendar-week.png'), cap: 'Week view: hours under each day, and time outside the working window shaded' },
-          { src: IMG('noto', 'calendar-phone-month.png'), cap: 'The same month on a phone, hours under each date' }] },
-      { h: 'CRM automation',
-        p: ['My first project. Admins can give each CRM stage a checklist of tasks, and Noto creates them, assigned and dated, whenever a lead enters that stage, whether it’s dragged on the board, created by hand, or comes from a form or Zapier. I prototyped the settings first, a stage side sheet with an “N tasks” badge on each stage, before building it.',
-          'The tempting shortcut was to create tasks as whoever moved the lead. That fails for non-admins, credits the wrong person, and has no one to act as for forms and Zapier. Instead permissions are checked once, when an admin saves the template, and a task failure can never undo a lead move.',
-          'Separately, board columns now collapse in place to a narrow strip that keeps the pipeline order and counts visible, rather than hiding columns.'],
+          { video: IMG('noto', 'calendar-tutor-hours.mp4'), poster: IMG('noto', 'calendar-tutor-hours-poster.jpg'), cap: 'Working hours for one tutor' }] },
+      { h: 'Also at Noto: tasks for each pipeline stage',
+        p: ['The prototype helped us agree on a settings sheet for each CRM stage and a badge showing its task count. The feature shipped early. When a lead enters a stage, Noto creates the assigned tasks with their due dates.'],
         media: [
-          { src: IMG('noto', 'crm-prototype-sheet.png'), cap: 'Prototype: the stage sheet, with who does each task and when' },
-          { video: IMG('noto', 'crm-stage-templates.mp4'), poster: IMG('noto', 'crm-stage-templates-poster.jpg'), cap: 'Each stage can create tasks: who does it and when it’s due' },
-          { video: IMG('noto', 'crm-stage-tasks.mp4'), poster: IMG('noto', 'crm-stage-tasks-poster.jpg'), cap: 'A lead enters a stage and its tasks are created' },
-          { video: IMG('noto', 'crm-board-collapse.mp4'), poster: IMG('noto', 'crm-board-collapse-poster.jpg'), cap: 'Columns collapse in place and keep their counts' }] },
-      { h: 'Recurring tasks',
-        p: ['Businesses wanted tasks that come back on a schedule, like monthly progress reports or Friday attendance checks. I wrote the design rationale and the spec, and built a working prototype from the app’s real components to demo it.',
-          'Repeat lives on the task, next to its due date, with ready-made presets built from the due date and a plain-language summary of when the next one is due. Steve, a co-founder, built the shipped version, and it kept the repeat-on-the-task design, the presets and the summary line.'],
-        media: [{ pair: [{ src: IMG('noto', 'recurring-presets.png'), label: 'Prototype · Presets' }, { src: IMG('noto', 'recurring-custom.png'), label: 'Prototype · Custom' }], cap: 'From my prototype, before the shipped version. Presets built from the due date, and a custom repeat that previews the next three dates' }] },
+          { video: IMG('noto', 'proto-stage-tasks.mp4'), poster: IMG('noto', 'proto-stage-tasks-poster.jpg'), controls: true, cap: 'Prototype: move a lead, tasks appear' }] },
+      { h: 'Also at Noto: recurring tasks, designed and handed off',
+        p: ['Testing the recurring-task demo caught a deletion bug. The review also changed the scheduling model so each task is created when it’s due. Steve built the shipped version and kept the presets and next-date preview.'],
+        media: [
+          { video: IMG('noto', 'proto-recurring-custom.mp4'), poster: IMG('noto', 'proto-recurring-custom-poster.jpg'), controls: true, cap: 'Prototype: custom repeat with live preview' }] },
     ],
-    build: { h: 'How I worked',
-      p: ['I used Claude Code throughout. It let me prototype in the real product instead of a mockup tool, so feedback was on the actual interaction. It also ran Playwright checks on desktop and phone widths for every change, and turned review comments around the same day.',
-        'The faster loop meant more rounds of feedback per feature, not just faster typing.'],
-      stat: ['35', 'merged pull requests in two months'] },
-    learned: 'The thing I got better at was scope. Review kept cutting my plans back to the main path plus whatever keeps data safe, and writing the cut items down as follow-ups let a five-PR feature ship ahead of its date. I also learned to make the decision visible before the code, because a plan is a lot cheaper to correct than a diff.',
+    learned: 'Review taught me to cut a plan back to the main path and write everything else down as a follow-up.',
   },
 
-  'weather-viz': {
-    title: 'Designing a 3D weather and flight tool with the scientists who use it',
-    cover: { viz: 'wx-cover' },
+  'noto-mobile': {
+    title: 'Making a desktop scheduling app work for a customer who runs it from their phone',
+    cover: { src: IMG('noto', 'mobile-hero.jpg'), width: 2400, height: 1350 },
+    meta: [['Role', 'Design engineer, contract'], ['Team', 'Customer Success and Engineering'], ['Project timeline', 'Late Oct to early Nov 2026'], ['Built with', 'Next.js, TypeScript, Tailwind, Playwright']],
+    glance: [
+      ['Problem', 'A customer ran Noto mostly from their phones, and an app built for desktop fought them: pages zoomed in when they typed, pickers stayed open, and times took a long scroll to set.'],
+      ['What I did', 'Reproduced each issue and wrote up the cause, options, and recommendation so the team could decide quickly. I shipped five fixes in about a week.'],
+      ['Result', 'Typing, picking dates and times, and booking sessions now work the way people expect on a phone.'],
+    ],
+    sections: [
+      { h: 'Fix the cause, keep pinch-zoom',
+        p: ['iPhones zoom in on any text field under 16px, and the app’s fields were 14px. Some pages already stopped the zoom by locking the viewport, which would have been a one-line fix here too.',
+          'Locking the viewport also blocks pinch-zoom for people who need it. I set field text to 16px on touch screens only, so the zoom stops, pinch-zoom still works, and desktop looks the same.'] },
+      { h: 'A date picker that closes when you pick',
+        p: ['Both of the app’s date pickers stayed open after you chose a day. They now close on a pick and return focus to the field, following the W3C pattern for date pickers, and fit on short phone screens.'],
+        media: [
+          { video: IMG('noto', 'date-picker.mp4'), poster: IMG('noto', 'date-picker-poster.jpg'), maxW: 360, cap: 'Picking a day returns focus' },
+          { src: IMG('noto', 'date-picker-dropdowns.png'), maxW: 360, cap: 'Month and year stay within reach' }] },
+      { h: 'Respect what the person did',
+        p: ['Every new session started at 60 minutes, even for an enrollment set to 45. Now a click uses the enrollment’s length, and a drag on the calendar keeps the span you drew, because dragging shows what you meant.'],
+        media: [
+          { video: IMG('noto', 'session-length.mp4'), poster: IMG('noto', 'session-length-poster.jpg'), maxW: 360, cap: 'Pick the enrollment and the session fills in its 45 minutes' }] },
+      { h: 'Testing a better time picker on a phone',
+        p: ['In phone emulation, setting a time meant scrolling through 96 options, and the list broke in landscape. I mocked up the alternatives side by side, and the team chose scroll wheels in a bottom sheet.',
+          'I used Claude Code to try how the wheels snapped in the app and check how the duration updated mid-scroll. The shipped picker opens on touch input, including in landscape. I verified it on an iPhone.'],
+        media: [
+          { src: IMG('noto', 'mobile-time-picker-options.png'), cap: 'List and keyboard versus touch wheels' },
+          { video: IMG('noto', 'proto-time-picker.mp4'), poster: IMG('noto', 'proto-time-picker-poster.jpg'), controls: true, maxW: 420, cap: 'Prototype: tap a time, no keyboard' }] },
+    ],
+  },
+
+  "weather-viz": {
+    title: "Designing a weather visualization tool with meteorologists",
+    cover: {"viz":"wx-cover"},
     recreation: true,
-    meta: [['Role', 'UX design and frontend'], ['Team', 'Me, 2 developers, 3 meteorologists, a PM'], ['Timeline', '1 week hackathon, then 5 months'], ['Built with', 'AI prototyping, Vue 3, CesiumJS, WebGL']],
+    meta: [["Role","UX design and frontend"],["Team","Me, 2 developers, 3 meteorologists, a PM"],["Timeline","1 week hackathon, then 5 months"],["Built with","AI prototyping, Vue 3, CesiumJS, WebGL"]],
     glance: [
-      ['Problem', 'Airline partners and GE’s own scientists had no fast way to see where a flight will hit turbulence or the conditions that form contrails.'],
-      ['What I did', 'Designed it through working prototypes instead of static mocks, built most of the frontend, and ran 12 feedback sessions over 3 months.'],
-      ['Result', '3 views, a compare mode and 63 weather layers, used in live demos for international airlines.'],
+      ["Problem","Aviation partners and GE scientists needed to see where routes intersect turbulence or conditions that can form contrails."],
+      ["What I did","Built most of the frontend, prototyped interactions on a working globe, and ran 12 feedback sessions over three months."],
+      ["Result","The tool supported 63 weather layers and was used in live demos for international airlines."],
     ],
     sections: [
-      { h: 'Designed in prototypes, not Figma frames',
-        p: ['It started as a one week hackathon where we piloted an AI native workflow. I came in with a design direction and rough sketches, had AI build a working prototype, then reacted to it and pushed it again.',
-          'A 3D globe full of moving data is hard to judge as a still frame. Being able to spin it, zoom it and stack layers on day one is what let the design move that fast. The prototype then grew into the real frontend.'],
-        media: [{ src: IMG('weather-viz', 'wx-r1.jpg'), cap: 'Round 1, a globe and a list', mid: true }, { src: IMG('weather-viz', 'wx-r3.jpg'), cap: 'Where it landed, after rounds with the meteorologists', mid: true }] },
-      { h: 'A meteorologist caught what I didn’t know to look for',
-        p: ['The globe draws wind barbs, the flagged arrows forecasters use to read wind speed and direction. In testing, a meteorologist flagged two things. The barbs were too small to read at a distance. And the feathers flip sides between hemispheres.',
-          'I had built one version for both. Showing that wrong in a customer demo would have cost real credibility, and no amount of care on my side would have found it.'],
-        media: [{ src: IMG('weather-viz', 'wx-barbs.jpg'), cap: 'Bigger and outlined after testing, and the hemisphere rule', mid: true }] },
-      { h: 'One model, three ways to look at it',
-        p: ['Scientists needed the same data differently depending on the task. So it reads as a 3D globe, a flat world map or a zoomed regional view.',
-          'Compare mode splits the screen into two panels that each get their own layer, palette and time, so temperature can sit next to wind, or one layer next to itself an hour later. A demo mode for sales came straight out of a feedback session too.'],
-        media: [{ src: IMG('weather-viz', 'wx-compare.jpg'), cap: 'Compare, two panels with their own time, layer and legend', mid: true }] },
-      { h: 'Two tiers of layers',
-        p: ['Most people reach for the same few layers, and a few people want to tune everything. A floating quick list gives one click access to the common ones. The layer manager opens beside the globe and gives each layer its own settings, like speed, trail and density for the wind particles, so power users can tune one thing without touching the rest.'],
-        media: [{ src: IMG('weather-viz', 'wx-layers.jpg'), cap: 'Quick layers for the common ones, the manager for everything else', mid: true }] },
+      { h: "Correct wind symbols with a meteorologist",
+        p: ["During testing, a meteorologist pointed out that the wind barbs were too small and that their feathers should flip sides between hemispheres. I enlarged and outlined the symbols and corrected the hemisphere behavior."],
+        media: [{"src":"img/cs/weather-viz/wx-barbs.jpg","cap":"Bigger and outlined after testing, and the hemisphere rule","mid":true}] },
+      { h: "Compare layers and times side by side",
+        p: ["I designed Compare as two independently controlled views. A scientist can look at temperature next to wind or compare the same layer at two times. The globe, world map, and regional view support different scales of the same task."],
+        media: [{"src":"img/cs/weather-viz/wx-compare.jpg","cap":"Compare, two panels with their own time, layer and legend","mid":true}] },
+      { h: "Keep common layers within one click",
+        p: ["I separated quick access to common layers from the detailed layer manager. Specialists can tune individual layers without filling the main view with controls."],
+        media: [{"src":"img/cs/weather-viz/wx-layers.jpg","cap":"Quick layers for the common ones, the manager for everything else","mid":true}] },
     ],
-    build: { h: 'Fast enough to read as one flow',
-      p: ['The wind is thousands of particles animated on the GPU with custom shaders. Speed mattered for a design reason. At continent zoom the particles read as one flow, and the same count over one airport looks broken, so density scales with zoom to keep the picture consistent.',
-        'I also moved tile shading into the browser, so changing how a layer looks no longer waits on the network.'],
-      stat: ['6s → 13ms', 'for a repeat wind query'] },
-    learned: 'This is the project that shows research, design and engineering as one job. The meteorologist is the reason. The bug he found wasn’t in my code, it was in what I knew.',
+    build: {"h":"Keep wind readable when zooming","p":["I used GPU-animated particles and adjusted their density by zoom so the wind reads as a flow at different scales. A repeat wind query went from 6 seconds to 13 milliseconds."]},
+    learned: "A working prototype gave domain experts something concrete to correct before we showed it to customers.",
   },
 
-  signpost: {
-    title: 'Designing an emissions planning tool for airlines, then building it',
-    cover: { src: IMG('signpost', 'cover.jpg'), pos: '50% 50%' },
+  "signpost": {
+    title: "Making airline scenarios comparable against a fixed baseline",
+    cover: {"src":"img/cs/signpost/cover.jpg","width":2100,"height":900},
     recreation: true,
-    meta: [['Role', 'Sole UX designer and frontend'], ['Team', 'Me, a PM, a full-stack developer'], ['Timeline', 'About 2 months, still in development'], ['Built with', 'Figma, Vue 3, TypeScript, Pinia']],
+    meta: [["Role","Sole UX designer and frontend"],["Team","Me, a PM, a full-stack developer"],["Timeline","About 2 months, still in development"],["Built with","Figma, Vue 3, TypeScript, Pinia"]],
     glance: [
-      ['Problem', 'Airlines weighing fuel targets, fleet upgrades and carbon costs had no single place to see what each choice does to emissions and money.'],
-      ['What I did', 'Mocked every primary page in about a month, then built the frontend against my own designs.'],
-      ['Result', 'Revision rounds per page went from 3 or 4 down to 1 or 2 before a feature was ready to build.'],
+      ["Problem","Airlines needed to compare how fleet and fuel choices affect emissions and cost."],
+      ["What I did","Designed the core screens in Figma and implemented the frontend. I scoped the comparison rules with the product team."],
+      ["Result","The comparison flow is implemented. The broader product is still in development."],
     ],
     sections: [
-      { h: 'Every page mocked before any code',
-        p: ['I designed the home dashboard, the scenario comparison and the rest of the core screens in Figma, on top of Phase, the design system the carbon solutions team shared.',
-          'Each page went past the PM, a data scientist and the SaaS team’s UX lead before it became code, so the hard conversations happened in Figma and not in pull requests.'],
-        media: [{ src: IMG('signpost', 'sp-dash.jpg'), cap: 'Home: key numbers up top, a live emissions and regulation feed', mid: true }] },
-      { h: 'A limit you can see',
-        p: ['The ticket never said how many scenarios you could compare at once, so I asked instead of guessing. We agreed on a cap for the first release with the baseline always included.',
-          'Past the cap, the extra options grey out but stay on screen. People can see what they can’t pick instead of watching options vanish.'],
-        media: [{ src: IMG('signpost', 'sp-cap.jpg'), cap: 'Three picked plus the baseline. The rest stay visible', mid: true }] },
-      { h: 'The baseline can’t be deleted from anywhere',
-        p: ['Every comparison depends on exactly one baseline. Once the table got row actions like edit, duplicate and delete, hiding the buttons wasn’t enough, because any future screen could forget to check.',
-          'So the rule lives in the state layer, with tests that prove it fires. The interface just reflects it.'],
-        media: [{ src: IMG('signpost', 'sp-table.jpg'), cap: 'The baseline row, with the actions that would break it switched off', mid: true }] },
+      { h: "Make the selection limit visible",
+        p: ["The first release compares three scenarios plus the baseline. I agreed on the limit with the product team and kept unavailable options visible after the cap so people can see why they can’t add another."],
+        media: [{"src":"img/cs/signpost/sp-cap.jpg","cap":"Three picked plus the baseline. The rest stay visible","mid":true}] },
+      { h: "Protect the baseline in the interface and the code",
+        p: ["Every comparison needs one baseline. I disabled actions that would break it and enforced the same rule in application state, with tests to cover it across entry points."],
+        media: [{"src":"img/cs/signpost/sp-table.jpg","cap":"The baseline row, with the actions that would break it switched off","mid":true}] },
     ],
-    build: { h: 'A shorter trip from Figma to Vue',
-      p: ['I brought Figma Make, Claude Code and Copilot into the handoff from my mocks to working components. The design didn’t change, the distance between design and code did.',
-        'When the product renamed its core term across routes, components and types, I split the change into two smaller pull requests and ran the full suite between them, so anything that broke showed up early.'],
-      stat: ['3 or 4 → 1 or 2', 'revision rounds per page'] },
-    learned: 'Owning both sides taught me when to ask instead of guess, and to put the rules that matter where nothing can bypass them.',
+    learned: "Resolve the comparison rules with stakeholders before implementation and enforce them where every screen shares them.",
   },
 
-  'mission-control': {
-    title: 'A live dashboard for executive tours that outlasted my co-op',
-    cover: { src: IMG('mission-control', 'cover.jpg'), pos: '50% 50%' },
-    meta: [['Role', 'Design and development, solo'], ['Team', 'Just me, with DevOps and design help when stuck'], ['Timeline', 'Spring 2025, deployed later that year'], ['Built with', 'React, Node, AWS Redshift, Kubernetes']],
+  "mission-control": {
+    title: "Designing a live dashboard people can read across a room",
+    cover: {"src":"img/cs/mission-control/cover.jpg","width":2100,"height":900},
+    meta: [["Role","Design and development, solo"],["Team","Just me, with DevOps and design help when stuck"],["Timeline","Spring 2025, deployed later that year"],["Built with","React, Node, AWS Redshift, Kubernetes"]],
     glance: [
-      ['Problem', 'Tulip’s Experience Center wanted visitors to get the size of the platform in seconds, without a slide.'],
-      ['What I did', 'Designed and built it end to end: layout, data wiring and deployment.'],
-      ['Result', 'Still running in the Mission Control room in 2026, and on screen behind Tulip’s CEO at Hannover Messe.'],
+      ["Problem","Tulip’s Experience Center wanted visitors to get the size of the platform in seconds, without a slide."],
+      ["What I did","Designed and built it end to end: layout, data wiring and deployment."],
+      ["Result","Still running in the Mission Control room in 2026, and on screen behind Tulip’s CEO at Hannover Messe."],
     ],
     sections: [
-      { h: 'Made to read from across a room',
-        p: ['Nobody sits in front of this. It hangs on a wall while a tour talks in front of it. So it’s one huge running number, a globe where live events land, and two trends. Anything you’d have to walk up to read got cut.',
-          'For the feel I looked at mission control layouts and Shopify’s live Black Friday globe.'],
-        media: [{ src: IMG('mission-control', 'design-1.jpg'), cap: 'Early layout in Figma' }, { src: IMG('mission-control', 'live-globe.jpg'), cap: 'Live events and active interfaces landing on the globe' }] },
-      { h: 'Learning the parts nobody owned',
-        p: ['It was the first big thing I was handed to lead. Past a weekly check-in I was on my own, so I taught myself the parts I had never touched: pulling data out of the company’s Redshift warehouse and deploying inside their Kubernetes setup.',
-          'Deployment fought me the whole way on secrets and security. I finished it after my co-op ended, part time while back at school.'],
-        media: [{ src: IMG('mission-control', 'dev-broken.jpg'), cap: 'A rendering bug in development, event beams flying off the globe' }] },
-      { h: 'Seeing it in the wild',
-        p: ['I first saw it running in a post from Hannover Messe, on the screen behind Tulip’s CEO while he talked with Bain about the company’s reach.',
-          'While I was there it ran for roughly two to five tours a week, plus sales demos over video. It’s still up in the Mission Control room at the Somerville HQ.'],
-        media: [{ video: IMG('mission-control', 'hannover.mp4'), poster: IMG('mission-control', 'hannover-poster.jpg'), cap: 'At Hannover Messe, the dashboard behind the conversation' }] },
+      { h: "Design for a standing audience",
+        p: ["Visitors see the dashboard from across the room while a tour guide is talking. I reduced the display to a large running number, a globe with live events, and two trends. I cut details that required walking up to the screen."],
+        media: [{"src":"img/cs/mission-control/live-globe.jpg","cap":"Live events and active interfaces landing on the globe"}] },
+      { h: "Bring the dashboard into the tour",
+        p: ["I connected it to Redshift and deployed it on Kubernetes with help from DevOps. While I was there, it ran for roughly two to five tours per week. Tulip also showed it at Hannover Messe, and it was still running at the Experience Center in 2026."],
+        media: [{"video":"img/cs/mission-control/hannover.mp4","poster":"img/cs/mission-control/hannover-poster.jpg","cap":"At Hannover Messe, the dashboard behind the conversation"}] },
     ],
-    learned: 'Something I built as a co-op outlasted the co-op. Owning it end to end is what made that possible, including the deployment I didn’t know how to do yet.',
+    learned: "Start the layout with where the audience stands and how long they have to look.",
   },
 
-  'jewelry-crm': {
-    title: 'An iPad repair tracker a local jewelry store runs on every day',
-    cover: { src: IMG('jewelry-crm', 'ipad-pro-mockup.jpg'), pos: '50% 55%' },
-    meta: [['Role', 'Solo, design and full stack'], ['Team', 'Just me, working directly with the owner'], ['Timeline', 'Planned in fall 2025, live since January 2026'], ['Built with', 'Figma, Cursor, Next.js, Prisma, Twilio']],
+  "jewelry-crm": {
+    title: "Replacing paper repair tracking with an iPad workflow",
+    cover: {"src":"img/cs/jewelry-crm/ipad-pro-mockup.jpg","width":1800,"height":1200},
+    meta: [["Role","Solo, design and full stack"],["Team","Just me, working directly with the owner"],["Timeline","Planned in fall 2025, live since January 2026"],["Built with","Figma, Cursor, Next.js, Prisma, Twilio"]],
     glance: [
-      ['Problem', 'The store goes through about 5,000 job envelopes a month, tracked on paper and memory. On a busy counter, pieces and promises got lost.'],
-      ['What I did', 'Designed and built the whole thing, then kept fixing it by watching staff use it.'],
-      ['Result', 'Used every day by the store’s 4 to 6 staff since January 2026.'],
+      ["Problem","A local jewelry store tracked repairs on handwritten envelopes, making it hard to see job status or find promised dates."],
+      ["What I did","Interviewed the owner, designed and built the tracker, then revised it after watching staff use it at the counter."],
+      ["Result","Used daily by 4–6 staff since January 2026."],
     ],
     sections: [
-      { h: 'What it replaced',
-        p: ['The store ran repairs and customers on handwritten paper tickets and memory, about 5,000 job envelopes a month by the owner’s count. Every job needs a ticket, a photo, a customer attached and a clear place in the queue, and that’s easy to lose on a busy counter.',
-          'The ticket already did one thing well: the whole job lived in one place. The app kept that and added what paper can’t do, like seeing every job’s status at once and texting the customer when it’s ready.'],
-        media: [{ src: IMG('jewelry-crm', 'paper-ticket-redacted.jpg'), cap: 'The paper ticket the app replaced, redacted' }] },
-      { h: 'Working with the owner',
-        p: ['It started with a sit-down at the store. I interviewed the owner about where paper was failing, who their customers are, and how a job moves from the counter to the bench and back. From that I wrote a scope in Figma: who uses it, the status flow, what the first version needs, and what waits.',
-          'Then I designed in rounds, from wireframes to a clickable prototype. Each draft went to him as soon as it was done, and his feedback shaped the next one. There was no deadline, but I kept a steady pace of a round every week or two alongside school.'],
-        media: [{ src: IMG('jewelry-crm', 'scope-board.jpg'), cap: 'The scope I wrote after the interview, the top of a longer board in Figma' }] },
-      { h: 'One page instead of four steps',
-        p: ['My first wireframe split a new ticket into four steps: customer, item, services, date. The owner was direct about it. Staff at the counter don’t have time to click through steps with a customer standing there.',
-          'So intake became one page, laid out landscape because the iPad sits flat on the counter. He also wanted job numbers typed in, since their paper tickets already carry numbers and two systems on one job would confuse everyone.'],
-        media: [{ pair: [{ src: IMG('jewelry-crm', 'process-wireframe-wizard.jpg'), label: 'Before' }, { src: IMG('jewelry-crm', 'figma-intake-v2.webp'), label: 'After' }], cap: 'Step 1 of 4, replaced by one page with everything visible' }, { src: IMG('jewelry-crm', 'intake-flow.jpg'), cap: 'The shipped intake, with the number from the job envelope typed in first' }] },
-      { h: 'Feedback by text, fixed the same day',
-        p: ['Once he started testing, feedback came by text, often with a photo of the screen. One morning he sent five notes: fix a misspelled name, type in our own envelope numbers, make the ready date optional, say “item” in the text instead of “ring repair”, and let me delete test jobs. Two hours later I sent back a list of what had changed, and a second round went out that afternoon after a call.',
-          'I also raised a problem he hadn’t hit yet. Intake photos were 2 to 5MB each, which adds up at thousands of jobs a month. I proposed compressing them to a few hundred KB, asked whether he needed full-size originals, then built it with a six-month cleanup that keeps photos for VIP customers.',
-          'After launch I went into the shop a few times to watch staff use it. The fixes below came from those visits and his texts.'],
-        media: [{ src: IMG('jewelry-crm', 'counter.jpg'), cap: 'In use on the counter at the store' }],
-        stat: ['2 hours', 'from his five notes to a list of what changed'] },
-      { h: 'Edit buttons you can see without hovering',
-        p: ['The job number’s edit button only showed on hover. Fine with a mouse, invisible on a touchscreen. The owner texted me a photo asking where to edit the job number, so I made every edit control visible all the time.'],
-        media: [{ src: IMG('jewelry-crm', 'process-job-detail-edit.jpg'), cap: 'Job detail, every edit control on screen' }] },
-      { h: 'Fields that type the way people type',
-        p: ['The price field reformatted on every keystroke, so typing a price felt like fighting it. Now it’s plain text that formats once you tap away.',
-          'The promised date was required. In the shop I watched staff type fake dates just to get through the form faster, and the owner pointed out they don’t always promise a date. So it became optional, with a plain label instead of an amber warning box.'],
-        media: [{ src: IMG('jewelry-crm', 'process-promised-date.jpg'), cap: 'Promised date, optional and clearable' }] },
-      { h: 'The board is the home screen',
-        p: ['Every job moves across a board from intake to picked up, so anyone can read the state of the shop at a glance. From any job, staff can text the customer with a ready-made template. It won’t text anyone who’s opted out, and every attempt is logged on the job.'],
-        media: [{ src: IMG('jewelry-crm', 'repair-board.jpg'), cap: 'The board, intake to picked up, with an overdue job in red. Demo data' }, { src: IMG('jewelry-crm', 'kanban-drag-drop.gif'), cap: 'Drag a job to move it to the next column' }, { src: IMG('jewelry-crm', 'process-sms-modal-v2.jpg'), cap: 'Texting a customer from the job, with a ready-made template' }] },
+      { h: "Put all intake fields on one screen",
+        p: ["My first prototype split intake into four steps. The owner pointed out that staff fill it in with a customer waiting across the counter. I switched to a single landscape screen and kept the number from the existing job envelope so staff could match physical and digital records."],
+        media: [{"pair":[{"src":"img/cs/jewelry-crm/process-wireframe-wizard.jpg","label":"Before"},{"src":"img/cs/jewelry-crm/figma-intake-v2.webp","label":"After"}],"cap":"Step 1 of 4, replaced by one page with everything visible"},{"src":"img/cs/jewelry-crm/intake-flow.jpg","cap":"The shipped intake, with the number from the job envelope typed in first"}] },
+      { h: "Make promised dates match what staff actually know",
+        p: ["I watched staff enter fake dates to get past a required field. The owner confirmed that they don’t always promise a date, so I made it optional and easy to clear. I also made edit controls permanently visible after a staff member couldn’t find one on the touchscreen."],
+        media: [{"src":"img/cs/jewelry-crm/process-promised-date.jpg","cap":"Promised date, optional and clearable"}] },
+      { h: "Show the state of every repair at a glance",
+        p: ["The job board follows a repair from intake to pickup. Staff can send an update from the job using a template. The app respects opt-outs and logs each attempt on the job."],
+        media: [{"src":"img/cs/jewelry-crm/repair-board.jpg","cap":"The board, intake to picked up, with an overdue job in red. Demo data"}] },
     ],
-    build: { h: 'How it’s built',
-      p: ['Once he approved the prototype, I built it in Cursor with Claude and ChatGPT models. It went from the first commit to a test run at the counter in two weeks, 66 commits between December 18 and 31. The build moved fast because the design questions were already settled in the prototype.',
-        'Next.js and React in TypeScript, Prisma on the backend, role based logins, and Twilio for texts. Drag and drop on the board came later, once the click to change status flow had proven itself.'],
-      links: [['Code on GitHub', 'https://github.com/NicLagr/Jewelry-RCM-App'], ['Figma prototype', 'https://www.figma.com/proto/hCZGwMAKQABnoMgIh4LDDV/Jewelry-CRM-Prototype?node-id=138-389&starting-point-node-id=138%3A389']] },
-    learned: 'None of the fixes were rewrites. They’re the kind of thing you only find by watching someone use it every day, which is the case for shipping something small into real use early.',
+    build: {"h":"Try the prototype or see the code","p":["I built the production app with Next.js, Prisma, role-based access, and Twilio."],"links":[["Code on GitHub","https://github.com/NicLagr/Jewelry-RCM-App"],["Figma prototype","https://www.figma.com/proto/hCZGwMAKQABnoMgIh4LDDV/Jewelry-CRM-Prototype?node-id=138-389&starting-point-node-id=138%3A389"]]},
+    learned: "Observing a real intake exposed workarounds that hadn’t come up in the prototype review.",
   },
 
-  'nurture-nest': {
-    title: 'Maternal mental health support, redesigned around what mothers in rural Ghana told us',
-    cover: { src: IMG('nurture-nest', 'hero.jpg'), pos: '50% 50%' },
-    meta: [['Role', 'UX, frontend, research questions'], ['Team', '8, with a project lead, researchers and developers'], ['Timeline', '2025 to 2026'], ['Built with', 'Figma, React Native']],
+  "nurture-nest": {
+    title: "Redesigning maternal mental health support with feedback from local clinicians",
+    cover: {"src":"img/cs/nurture-nest/hero.jpg","width":1800,"height":1013},
+    meta: [["Role","UX, frontend, research questions"],["Team","8, with a project lead, researchers and developers"],["Timeline","2025 to 2026"],["Built with","Figma, React Native"]],
     glance: [
-      ['Problem', 'Low mood after birth is common in Dwenase, and nobody screens for it. Stigma, distance and too few professionals keep most women from any care.'],
-      ['What I did', 'Wrote the research questions our leads carried to Ghana, then redesigned the app from what the midwives told us.'],
-      ['Result', 'A 47 screen handoff kit the student dev team is now building. The first version was shown at Northeastern’s RISE expo.'],
+      ["Problem","The team was designing for mothers in Dwenase, Ghana, where stigma and limited access to care shape how people seek support."],
+      ["What I did","Wrote research questions, then redesigned flows from feedback the project leads gathered with five midwives and a doctor."],
+      ["Result","The first prototype appeared at Northeastern’s RISE expo. The redesign became a 47-screen handoff for the student development team."],
     ],
     sections: [
-      { h: 'Built the first version to have something to ask about',
-        p: ['A description of an app gets you politeness. A working app in someone’s hand gets you corrections. Our leads put it in front of five midwives and a doctor at the Dwenase health centre.',
-          'The first design compared the baby’s size to Western supermarket fruit. That came back from the trip, so we patched it before the RISE expo with nine local fruits, one a month. That meant the same picture for four weeks at a time. The redesign uses fifteen ranges across weeks 1 to 40, built on what’s actually at market in Dwenase.'],
-        media: [{ src: IMG('nurture-nest', 'research-poster.jpg'), cap: 'The research poster for the first build, presented at Northeastern’s RISE expo' }, { pair: [{ src: IMG('nurture-nest', 'first-build.webp'), label: 'First build' }, { src: IMG('nurture-nest', 'dev-week-7.webp'), label: 'Redesign' }], cap: 'Week 7, before and after. Fifteen ranges cover all 40 weeks' }] },
-      { h: 'Work with the belief, not against it',
-        p: ['A common explanation here for sadness after birth is a spirit, or something someone has done to you. Telling a mother her family is wrong is a good way to lose her.',
-          'So each month brings one belief card, face down until she’s ready to turn it over. It names what people say first, then what we also know: one in seven mothers feel low after birth, in every country, and asking for help isn’t rejecting what your family believes.'],
-        media: [{ pair: [{ src: IMG('nurture-nest', 'belief-down.webp'), label: 'Face down' }, { src: IMG('nurture-nest', 'belief-up.webp'), label: 'Turned over' }], cap: 'One belief a month, turned over in her own time' }] },
-      { h: 'Three ways to answer one question',
-        p: ['The shipped onboarding asked for a due date typed as YYYY-MM-DD. Most women here don’t know one.',
-          'Now it asks three ways: the date the health centre gave her, the date of her last period, or how far along she feels. Whichever she can answer sets the week. Age and email are gone, since one was never used and the other contradicted the promise that nothing leaves the phone.'],
-        media: [{ src: IMG('nurture-nest', 'onboarding-row.webp'), cap: 'Welcome, how far along she is, then the week it works out' }] },
-      { h: '“Seven of what? A mild what?”',
-        p: ['I showed the past results screen to a club leader who speaks English natively, and she couldn’t read it. PHQ-9 gives a score and a severity band, and the band wants to say “mild depression”, which the app promised it wouldn’t do.',
-          'So the score went back into what she actually did, which was say how often she felt things. A 7 now reads “A few of these feelings, some days.”'],
-        media: [{ src: IMG('nurture-nest', 'dev-past-results.webp'), cap: 'Past results after the rewrite. Same information, no diagnosis, nothing to learn' }] },
-      { h: 'Danger signs, with nothing to open',
-        p: ['Some symptoms can’t wait for the next visit. That page is a flat list with nothing to tap or expand. It opens with the instruction, go to the health centre now, and ends with a button to call her midwife. It’s the one page that leads with an instruction instead of comfort.'],
-        media: [{ src: IMG('nurture-nest', 'danger.webp'), cap: 'Danger signs: what to do at the top, the call button at the bottom' }] },
-      { h: 'A kit, not a set of pictures',
-        p: ['Another team builds this, so the handoff had to hold up without me. 47 screens, a component library, and every colour pair checked against WCAG AA. Body text starts at 16px and touch targets at 56px, because it’s a modest phone, used outdoors, often one handed.'],
-        media: [{ src: IMG('nurture-nest', 'sys-contrast.jpg'), cap: 'Every pair measured' }, { src: IMG('nurture-nest', 'sys-components-1.jpg'), cap: 'Three of the nineteen variant sets' }] },
+      { h: "Offer three ways to estimate pregnancy progress",
+        p: ["The first version required a due date in YYYY-MM-DD format. I redesigned onboarding around information someone might already have: a date from the health centre, a last period, or an estimate of how far along they are."],
+        media: [{"src":"img/cs/nurture-nest/onboarding-row.webp","cap":"Welcome, how far along she is, then the week it works out"}] },
+      { h: "Explain the result in everyday language",
+        p: ["A club leader trying the screen couldn’t interpret the score and severity label. I rewrote the result around the frequency of the feelings the user reported, using the same language as the check-in."],
+        media: [{"src":"img/cs/nurture-nest/dev-past-results.webp","cap":"Past results after the rewrite. Same information, no diagnosis, nothing to learn"}] },
     ],
-    build: { h: 'Try it',
-      p: ['The redesign is a clickable Figma prototype, and the full research and design process is on Behance.'],
-      links: [['Figma prototype', 'https://www.figma.com/proto/JlOxaR8O9w6ag8YqgslkGH/Nurture-Nest-Redesign?node-id=156-236048&starting-point-node-id=156%3A236048'], ['Full write-up on Behance', 'https://www.behance.net/gallery/256098785/Nurture-Nest-Maternal-Mental-Health-for-rural-Ghana']] },
-    learned: 'The screens that failed looked fine. A fluent English speaker still couldn’t parse them, and I only found that by watching someone try.',
+    build: { h: 'An accessible system for developer handoff',
+      p: ['I documented component variants so the student development team could build the redesign consistently. I checked the palette against WCAG AA contrast requirements and specified 16px body text and 56px touch targets for one-handed use on a phone.'],
+      media: [
+        { src: IMG('nurture-nest', 'sys-components-1.jpg'), cap: 'Documented component variants for handoff' },
+        { src: IMG('nurture-nest', 'sys-contrast.jpg'), cap: 'Contrast checks for the shared palette' },
+      ],
+      links:[["Figma prototype","https://www.figma.com/proto/JlOxaR8O9w6ag8YqgslkGH/Nurture-Nest-Redesign?node-id=156-236048&starting-point-node-id=156%3A236048"],["Full write-up on Behance","https://www.behance.net/gallery/256098785/Nurture-Nest-Maternal-Mental-Health-for-rural-Ghana"]]},
+    learned: "Watching someone interpret a result exposed a comprehension issue the visual review missed.",
   },
 
-  newvegas: {
-    title: 'A live Pip-Boy for a second screen, designed in full before any code',
-    cover: { src: IMG('newvegas', 'cover.jpg'), pos: '50% 50%' },
-    meta: [['Role', 'Solo, design and engineering'], ['Team', 'Just me'], ['Timeline', 'About 3 months, spring 2026'], ['Built with', 'Figma, Vue 3, C++, WebSocket, Capacitor']],
+  "newvegas": {
+    title: "Designing a second-screen companion for Fallout: New Vegas",
+    cover: {"src":"img/cs/newvegas/cover.jpg","width":2100,"height":900},
+    meta: [["Role","Solo, design and engineering"],["Team","Just me"],["Timeline","About 3 months, spring 2026"],["Built with","Figma, Vue 3, C++, WebSocket, Capacitor"]],
     glance: [
-      ['Problem', 'Dual screen handhelds leave the second screen idle, and Fallout: New Vegas was never built to use one.'],
-      ['What I did', 'Mapped the navigation, wireframed, built a design system and every screen in Figma, then built the game plugin and the app.'],
-      ['Result', 'A live web app and Android app that mirrors status, inventory and the map in real time on the AYN Thor.'],
+      ["Problem","Dual screen handhelds leave the second screen idle, and Fallout: New Vegas was never built to use one."],
+      ["What I did","Mapped the navigation, wireframed, built a design system and every screen in Figma, then built the game plugin and the app."],
+      ["Result","A live web app and Android app that mirrors status, inventory and the map in real time on the AYN Thor."],
     ],
     sections: [
-      { h: 'Navigation first, in the game’s own order',
-        p: ['Before any screen I mapped the shell: Status, Inventory, Data and Map as tabs, in the same order as the in-game Pip-Boy, so players already know where things live.',
-          'Settings and fast travel became modals instead of more tabs. Settings isn’t content, and fast travel needs the map still visible underneath while you decide.'],
-        media: [{ src: IMG('newvegas', 'figma-flow.jpg'), cap: 'The navigation, mapped before any screen' }] },
-      { h: 'Look at an item without leaving the list',
-        p: ['Checking an item is the single most repeated thing you do in the app. A stacked layout means a push and back trip every time, so list and detail sit side by side.'],
-        media: [{ pair: [{ src: IMG('newvegas', 'figma-wireframe-inv.jpg'), label: 'Wireframe' }, { src: IMG('newvegas', 'hifi-inv-weapons.webp'), label: 'Final' }], cap: 'Inventory, wireframe to final' }] },
-      { h: 'Tokens, then components, then screens',
-        p: ['Colour, type and spacing came first, with all three themes in the same token set from day one, so amber, green and blue were never a coat of paint on one finished look. Every screen was then built from one component sheet.'],
-        media: [{ src: IMG('newvegas', 'figma-foundations.jpg'), cap: 'All three themes in one token set' }, { pair: [{ src: IMG('newvegas', 'figma-status-amber.webp'), label: 'Amber' }, { src: IMG('newvegas', 'figma-status-green.webp'), label: 'Green' }], cap: 'Same screen, two themes, one set of components' }] },
-      { h: 'A map you aim instead of long press',
-        p: ['Dropping a marker with a long press looked fine in Figma. On a real touchscreen it fought the map’s own pan gesture. So there’s a fixed reticle in the middle, you pan the map under it and tap to drop a pin. Follow mode recenters on you and switches off the moment you move the map yourself.'],
-        media: [{ video: IMG('newvegas', 'device-map.mp4'), cap: 'Fast travel on the actual device' }] },
-      { h: 'Made to be glanced at',
-        p: ['Your attention is on the game, not this screen. Status opens first because health is what you check mid fight. Everything updates on its own, and in combat a soft red glow builds at the edges so you catch it in your peripheral vision.'],
-        media: [{ video: IMG('newvegas', 'device-inventory.mp4'), cap: 'Browsing inventory live on the second screen' }] },
+      { h: "Aim the map without fighting the pan gesture",
+        p: ["On the handheld, my initial long press conflicted with panning. I replaced it with a fixed reticle. Players pan the map underneath it, then tap to drop a pin. Moving the map also turns off follow mode."],
+        media: [{"video":"img/cs/newvegas/device-map.mp4","cap":"Map interaction on the handheld."}] },
+      { h: "Keep status and inventory glanceable",
+        p: ["I kept the game’s tab order and opened to Status because players check health mid-fight. Inventory shows list and detail together so they can inspect items without repeatedly going back."],
+        media: [{"pair":[{"src":"img/cs/newvegas/figma-wireframe-inv.jpg","label":"Wireframe"},{"src":"img/cs/newvegas/hifi-inv-weapons.webp","label":"Final"}],"cap":"Inventory, wireframe to final"}] },
+      { h: 'Three themes from one component library',
+        p: ['I defined shared type and spacing tokens, with a color palette for each of the amber, green, and blue themes. Building the screens from the same Figma components let me switch palettes while keeping layout and hierarchy consistent.'],
+        media: [
+          { src: IMG('newvegas', 'figma-foundations.jpg'), cap: 'Shared foundations for all three themes' },
+          { pair: [
+            { src: IMG('newvegas', 'figma-status-amber.webp'), label: 'Amber' },
+            { src: IMG('newvegas', 'figma-status-green.webp'), label: 'Green' },
+          ], cap: 'The same Status screen in two themes' },
+        ] },
     ],
-    build: { h: 'How it works',
-      p: ['A 2010 game doesn’t hand you its live state. A C++ plugin runs inside the game through NVSE and streams the player’s data over a local WebSocket, position every 50ms and inventory every 200ms. A Vue app reads it, wrapped with Capacitor so it ships as a web app and an Android APK.',
-        'It’s built on SkyrimWebMonitor by andreyvelsk. I rebuilt the plugin, the data models and the whole interface for New Vegas.'],
-      links: [['Try the live demo, no game needed', 'https://niclagr.github.io/NewVegasWebMonitor/?demo'], ['Code on GitHub', 'https://github.com/NicLagr/NewVegasWebMonitor']] },
-    learned: 'Next time I’d build the map calibration tool first, since nudging coordinates by hand was the slowest part by far. And I’d test with someone who’s never played Fallout, because a lot of my assumptions turned out to be muscle memory.',
+    build: {"h":"Try the second-screen app","p":["I rebuilt the plugin, data models, and interface for New Vegas using SkyrimWebMonitor by andreyvelsk as a foundation. The plugin streams live game state to a Vue app available on web and Android."],"links":[["Try the live demo, no game needed","https://niclagr.github.io/NewVegasWebMonitor/?demo"],["Code on GitHub","https://github.com/NicLagr/NewVegasWebMonitor"]]},
+    learned: "Test gestures on the target hardware early, especially when two actions compete for the same touch surface.",
   },
 
-  'tec-demos': {
-    title: 'Live factory demos, built around who was walking in',
-    cover: { src: IMG('tec-demos', 'tour-cover.jpg'), pos: '50% 55%' },
-    meta: [['Role', 'UX engineer'], ['Team', '3 Experience Center engineers, with marketing'], ['Timeline', 'January to June 2025'], ['Built with', 'Tulip, Node-RED, MQTT, OPC-UA, Cognex']],
+  "tec-demos": {
+    title: "Guiding operators through a live factory demo",
+    cover: {"src":"img/cs/tec-demos/tour-cover.jpg","width":2100,"height":770},
+    meta: [["Role","UX engineer"],["Team","3 Experience Center engineers, with marketing"],["Timeline","January to June 2025"],["Built with","Tulip, Node-RED, MQTT, OPC-UA, Cognex"]],
     glance: [
-      ['Problem', 'Every tour had a deal behind it, and the demos had to prove the platform to that visitor without ever failing in front of them.'],
-      ['What I did', 'Built and maintained the stations, designed the operator flows, and planned floors around each tour’s user story.'],
-      ['Result', '15+ demos, run for 1,000+ visitors at IMTS, Pharma MES USA and Automate.'],
+      ["Problem","Every tour had a deal behind it, and the demos had to prove the platform to that visitor without ever failing in front of them."],
+      ["What I did","Built and maintained the stations, designed the operator flows, and planned floors around each tour’s user story."],
+      ["Result","15+ demos, run for 1,000+ visitors at IMTS, Pharma MES USA and Automate."],
     ],
     sections: [
-      { h: 'Every tour starts with a user story',
-        p: ['Sales and marketing knew who was walking in and what was on the line. For a Schneider Electric visit, that story was about whether Tulip could work with the HMI software they already owned.',
-          'So the floor was built toward a wall of touchscreens running Tulip next to Schneider’s own software. Product first, then the floor in action, then the wall.'],
-        media: [{ src: IMG('tec-demos', 'hardware-wall.jpg'), cap: 'The Composable HMI wall' }] },
-      { h: 'The pop up factory',
-        p: ['The center of the floor. An operator builds a clock while the station guides every step: pick to light bins, Andon lights, a foot pedal and scanner, a camera checking the result. Tapping an RFID key switches the whole station to another language on the spot. I built the hardware side and designed the on screen flow.'],
-        media: [{ src: IMG('tec-demos', 'popup-factory.jpg'), cap: 'The pop up factory station' }] },
-      { h: 'Built to survive a trade show',
-        p: ['Hardware demos fail in boring ways: a loose cable, a camera in bad light, a device dropping off the network. Most of the job was catching that before a visitor did, and building stations that could ship, set up fast and run for days.'],
-        media: [{ src: IMG('tec-demos', 'automate-demo.jpg'), cap: 'Machine vision part counting at Automate 2025' }, { src: IMG('tec-demos', 'pharma-kit.jpg'), cap: 'A life sciences travel kit at a pharma show' }] },
+      { h: "Guide a first-time operator through assembly",
+        p: ["I designed the on-screen flow and built the hardware integration for a station that guides visitors through assembling a clock. Lit bins indicate which part to pick, a scanner and foot pedal support the workflow, and a camera checks the result. An RFID key changes the station’s language on demand."],
+        media: [{"src":"img/cs/tec-demos/popup-factory.jpg","cap":"The pop up factory station"}] },
+      { h: "Adapt the demo to what visitors need to see",
+        p: ["For a Schneider Electric visit, the question was whether Tulip worked with the software they already owned. We sequenced the tour to end at a wall of touchscreens running both systems side by side."],
+        media: [{"src":"img/cs/tec-demos/hardware-wall.jpg","cap":"The Composable HMI wall"}] },
     ],
-    quote: ['We would not be able to set ourselves apart at these events without you.', 'Cailey Watson, Experiential Marketing Manager at Tulip'],
-    learned: 'It’s where I learned to build things that survive real people and messy conditions, and the first time I put hardware, data and interface together into one thing someone could walk up to and understand.',
+    quote: ["We would not be able to set ourselves apart at these events without you.","Cailey Watson, Experiential Marketing Manager at Tulip"],
+    learned: "Plan the operator flow around what a visitor needs to do and the tour around what they came to find out.",
   },
 
-  portfolio: {
-    title: 'This site: a plan, a week of AI prototypes, then Figma to finish it',
-    cover: { src: IMG('portfolio', 'shot-hero.jpg'), pos: '50% 38%' },
-    meta: [['Role', 'Design and build'], ['Team', 'Just me, with Claude as a build partner'], ['Timeline', 'October 2026'], ['Built with', 'Claude Code, Figma, three.js, GLSL']],
+  "portfolio": {
+    title: "Helping recruiters get to the work faster",
+    cover: {"src":"img/cs/portfolio/shot-hero.jpg","width":2880,"height":1800},
+    meta: [["Role","Design and build"],["Team","Just me, with Claude as a build partner"],["Timeline","October 2026"],["Built with","Claude Code, Figma, three.js, GLSL"]],
     glance: [
-      ['Problem', 'My old site was a concept experiment, a glass cube you had to learn before you could see any work.'],
-      ['What I did', 'Set a plan, built more than a dozen working prototypes with AI in about a week, then fleshed out the winner in Figma for the build.'],
-      ['Result', 'The first project shows up in one scroll, and every case study is short enough to read in a few minutes.'],
+      ["Problem","The previous homepage asked visitors to learn an interactive cube before they could see a project."],
+      ["What I did","Prototyped several ways into the work, cut a redundant preview modal, then designed and built the selected flow."],
+      ["Result","The first project appears on the first scroll. All Work and direct case-study links provide faster routes to a specific project."],
     ],
     sections: [
-      { h: 'The old site was an experiment',
-        p: ['The last version was a GameCube style cube where every face was a section. I learned a lot building it, and it had character. But a recruiter had to figure out the site before seeing a single project.',
-          'This time I wanted a real plan behind it, not just an idea I liked.'],
-        media: [{ src: IMG('portfolio', 'hero.jpg'), cap: 'The old cube' }] },
-      { h: 'A plan before anything else',
-        p: ['I started with a planning board in Figma. Who opens this site and how long they stay, what it has to say, a small site map, and a first idea for the look. It started light, and the prototypes moved it to a dark ocean to kelp green aurora, with glass only on the things you touch or read.',
-          'The goal at the top of the board was to get to an interview, and everything else had to answer to that.'],
-        media: [{ src: IMG('portfolio', 'fig-board-start.jpg'), cap: 'The start of the planning board: audience, message, site map and look' }] },
-      { h: 'Then fast prototypes with Claude',
-        p: ['Glass, scroll and a shape that morphs can’t be judged as still frames. So before going any deeper in Figma, I built each direction as a working prototype with Claude, usually in an hour or two, and judged it by actually scrolling through it.',
-          'That made trying an idea nearly free. Light theme versus dark, a cube versus a liquid drop, a ring of covers versus a plain grid. Each one got built, looked at and kept or cut the same day.'],
-        media: [{ src: IMG('portfolio', 'v-unfold.jpg'), cap: 'An early direction, a cube that unfolds into the work grid' }, { src: IMG('portfolio', 'v-ring1.jpg'), cap: 'The first ring of covers, before it moved into WebGL' }] },
-      { h: 'Cut fast, and write down why',
-        p: ['The cube that unfolded felt mechanical. One swipe per project felt slow. A preview modal before each case study was an extra click that repeated the card. The first project shapes, like a globe on a stand, were too literal. All of them were built, tried and cut.',
-          'I kept a decisions log with every cut and the reason for it, so the next prototype didn’t repeat the last mistake.'],
-        media: [{ src: IMG('portfolio', 'fig-decisions.jpg'), cap: 'The decisions log, each cut with its reason' }, { src: IMG('portfolio', 'v-forms1.jpg'), cap: 'One of the first shapes, a globe on a stand for Mission Control. Too literal, so it was cut' }] },
-      { h: 'Back to Figma to finish it',
-        p: ['Once the direction stopped moving, I went back to Figma and fleshed it out for development: the scroll story beat by beat, a shape for each project, wireframes for every page, then mid to high fidelity mocks to build from.',
-          'By then the board was recording decisions that had already been tested. The log of every cut and why lives there too.'],
-        media: [{ src: IMG('portfolio', 'fig-board.jpg'), cap: 'The full board by the end, with the scroll story, a shape per project and the log of every cut' },
-          { pair: [{ src: IMG('portfolio', 'fig-wf-ring.jpg'), label: 'Wireframe' }, { src: IMG('portfolio', 'fig-mock-ring.jpg'), label: 'Mock' }], cap: 'The project ring, wireframe to mock' }],
-        links: [['Planning board in Figma', 'https://www.figma.com/design/brDXR4UphlabYpkDX4Vkli/Portfolio?node-id=1-2']] },
-      { h: 'One drop, a shape per project',
-        p: ['Every project starts as a drop. Each shape gets its own silhouette, keeps a drop in it somewhere, and says what the project does instead of copying its screenshot. My first airfoil read as a tube from the side, so it became a wing in a wind tunnel.'],
-        media: [{ carousel: [['wing', 'Weather & Flight, a wing in a wind tunnel'], ['signpost', 'SIGNPOST, arms pointing different ways'], ['ripples', 'Mission Control, ripples that read as live'], ['ring', 'Jewelry CRM, a ring with a pear stone'], ['nest', 'Nurture Nest, a nest holding an egg']].map(([f, cap]) => ({ src: IMG('portfolio', `shape-${f}.jpg`), cap })) }] },
+      { h: "Cut the steps between landing and reading",
+        p: ["I tested the old cube, an unfolding version, and a scrolling project ring as working prototypes. I cut the preview modal because it repeated the card and added a click. The project ring now opens cases directly."],
+        media: [{"pair":[{"src":"img/cs/portfolio/hero.jpg","label":"Previous homepage"},{"src":"img/cs/portfolio/shot-hero.jpg","label":"Current homepage"}],"cap":"The cube gave way to a scrolling showcase with a direct route to All Work."}] },
+      { h: "Make the motion work as an enhancement",
+        p: ["I used shader-based forms to morph the drop between projects and kept the work accessible through a simpler layout for narrow screens and reduced motion."],
+        media: [{"carousel":[{"src":"img/cs/portfolio/shape-wing.jpg","cap":"Weather & Flight, a wing in a wind tunnel"},{"src":"img/cs/portfolio/shape-signpost.jpg","cap":"SIGNPOST, arms pointing different ways"},{"src":"img/cs/portfolio/shape-ripples.jpg","cap":"Mission Control, ripples that read as live"},{"src":"img/cs/portfolio/shape-ring.jpg","cap":"Jewelry CRM, a ring with a pear stone"},{"src":"img/cs/portfolio/shape-nest.jpg","cap":"Nurture Nest, a nest holding an egg"}]}] },
     ],
-    build: { h: 'How it’s built',
-      p: ['The shapes are drawn with math instead of 3D models. A 3D model can only blend into another model with the same structure, so a drop could never grow the hole it needs to become a ring. Math shapes can, which is also why I built it in code instead of a 3D design tool. Phones and reduced motion get a simpler version with the same content.'] },
-    learned: 'Putting fast prototypes between the plan and the final Figma work meant every screen in the mocks had already been tried. AI made the trying cheap, and the decisions log made sure each try taught me something.'
+    learned: "Prototype the path to a case study before spending time on transitions. Each extra interaction needs to earn its place.",
   },
 };
 
@@ -2450,7 +2436,7 @@ function vizHTML(key) {
   const tag = '';
   const chips = (a, on = 0) => a.map((s, i) => `<span class="rc-chip${i === on ? ' on' : ''}">${s}</span>`).join('');
   switch (key) {
-    case 'wx-cover': return `<canvas class="rec-canvas" data-globe></canvas>${tag}`;
+    case 'wx-cover': return `<canvas class="rec-canvas" width="1600" height="900" data-globe></canvas>${tag}`;
     case 'sp-cover': return `<img src="${coverCanvas.signpost.cv.toDataURL('image/jpeg', .9)}" alt="">${tag}`;
     case 'wx-proto': return `<div class="rec rec-proto">
         <div class="rp-sketch"><svg viewBox="0 0 300 200"><g fill="none" stroke="#2a3a3c" stroke-width="2" stroke-linecap="round">
@@ -2487,9 +2473,9 @@ function mediaHTMLcs(m) {
     <div class="cs-carbar"><figcaption>${m.carousel[0].cap}</figcaption><span class="cs-count">1 / ${m.carousel.length}</span>
       <button class="icon-btn lg i" data-car="-1" aria-label="Previous">${icon('arrow-right', 16)}</button><button class="icon-btn lg i" data-car="1" aria-label="Next">${icon('arrow-right', 16)}</button></div></figure>`;
   if (m.viz) return `<figure class="cs-fig"><div class="cs-frame rec-frame">${vizHTML(m.viz)}</div><figcaption>${m.cap ? m.cap + '. ' : ''}<span class="cs-rec">Recreation, made-up data</span></figcaption></figure>`;
-  if (m.video) return `<figure class="cs-fig"><div class="cs-frame"${m.maxW ? ` style="max-width:${typeof m.maxW === 'number' ? m.maxW + 'px' : m.maxW};margin-inline:auto"` : ''}><video src="${m.video}" ${m.poster ? `poster="${m.poster}"` : ''} muted loop playsinline autoplay preload="metadata"></video></div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
+  if (m.video) return `<figure class="cs-fig"${m.maxW ? ` style="width:100%;max-width:${m.maxW};margin-inline:auto"` : ''}><div class="cs-frame"><video src="${m.video}" ${m.poster ? `poster="${m.poster}"` : ''} muted playsinline preload="metadata" ${m.controls ? 'controls data-preview-loop' : 'loop autoplay'}></video></div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
   if (m.pair) return `<figure class="cs-fig"><div class="cs-pair">${m.pair.map(x => `<div class="cs-pcol"><span class="cs-plabel">${x.label}</span><div class="cs-frame${/\.webp$/.test(x.src) ? ' bare' : ''}"><img src="${x.src}" alt="" loading="lazy"></div></div>`).join('')}</div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
-  return `<figure class="cs-fig"><div class="cs-frame${/\.webp$/.test(m.src) ? ' bare' : ''}"><img src="${m.src}" alt="" loading="lazy"></div>${m.cap ? `<figcaption>${m.cap}${m.mid ? '. <span class="cs-rec">Recreation</span>' : ''}</figcaption>` : ''}</figure>`;
+  return `<figure class="cs-fig"${m.maxW ? ` style="width:100%;max-width:${m.maxW};margin-inline:auto"` : ''}><div class="cs-frame${/\.webp$/.test(m.src) ? ' bare' : ''}"${m.maxW ? ' style="width:100%"' : ''}><img src="${m.src}" alt="" loading="lazy"></div>${m.cap ? `<figcaption>${m.cap}${m.mid ? '. <span class="cs-rec">Recreation</span>' : ''}</figcaption>` : ''}</figure>`;
 }
 /* ---------- lightbox: click any case study image to see it full size ---------- */
 const lbox = document.createElement('div');
@@ -2542,30 +2528,44 @@ addEventListener('keydown', e => {
 }, true);
 addEventListener('hashchange', lbClose);
 
+const CASE_NEXT = { noto: 'weather-viz', 'jewelry-crm': 'weather-viz' };
 function renderCase(id) {
-  const c = CASES[id], p = byId(id), i = PROJECTS.findIndex(x => x.id === id), next = PROJECTS[(i + 1) % PROJECTS.length];
-  const secs = [...c.sections, ...(c.build ? [{ ...c.build, isBuild: true }] : [])];
-  const cover = c.cover.viz ? vizHTML(c.cover.viz) : `<img src="${c.cover.src}" alt="" style="object-position:${c.cover.pos || '50% 50%'}">`;
+  const c = CASES[id], p = byId(id), i = PROJECTS.findIndex(x => x.id === id), next = byId(CASE_NEXT[id]) ?? PROJECTS[(i + 1) % PROJECTS.length];
+  const secs = [];
+  c.sections.forEach(s => { const m = /^(Also at [^:]+): /.exec(s.h); if (!m) return secs.push(s); const g = secs[secs.length - 1]; g && g.items ? g.items.push(s) : secs.push({ h: m[1], items: [s] }); });
+  if (c.build) secs.push({ ...c.build, isBuild: true });
+  const sectionMedia = (items = []) => {
+    const selected = items.slice(0, 2);
+    const width = Math.min(...selected.map(item => item.maxW ?? Infinity));
+    return selected.map(item => mediaHTMLcs(width < Infinity ? { ...item, maxW: `${width}px` } : item)).join('');
+  };
+  const mini = s => {
+    const title = s.h.slice(s.h.indexOf(': ') + 2);
+    return `<div class="cs-card"><h3>${title[0].toUpperCase() + title.slice(1)}</h3>${s.p.map(p => `<p>${p}</p>`).join('')}<div class="cs-media">${sectionMedia(s.media)}</div></div>`;
+  };
+  const cover = c.cover.viz ? vizHTML(c.cover.viz) : `<img src="${c.cover.src}" width="${c.cover.width}" height="${c.cover.height}" alt="">`;
   csRoot.innerHTML = `
-    <header class="wrap cs-head">
-      <a class="cs-back" href="#work">${icon('arrow-right', 16)}All work</a>
-      <p class="cs-org">${p.title} · ${p.org}</p>
-      <h1>${c.title}</h1>
-    </header>
-    <div class="wrap"><div class="cs-cover" id="csCover">${cover}</div></div>
-    <div class="wrap cs-meta">${c.meta.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>
-    <div class="wrap cs-glance">${c.glance.map(([k, v]) => `<div><span>${k}</span><p>${v}</p></div>`).join('')}</div>
-    ${c.recreation ? `<p class="wrap cs-note">Internal GE Aerospace work. I don’t have the real screens, so the visuals are recreations of the layouts with made-up data. The decisions are real.</p>` : ''}
+    <div class="wrap cs-hero">
+      <header class="cs-head">
+        <a class="cs-back" href="#work">${icon('arrow-right', 16)}All work</a>
+        <h1>${c.title}</h1>
+      </header>
+      <div class="cs-cover-slot"><div class="cs-cover" id="csCover" style="--cs-cover-ratio:${c.cover.viz ? 16 / 9 : c.cover.width / c.cover.height}">${cover}</div></div>
+    </div>
+    <div class="wrap">
+    ${c.recreation ? `<p class="cs-note">Internal GE Aerospace work. Interface recreations with illustrative data.</p>` : ''}
+      <div class="cs-glance">${c.glance.map(([k, v]) => `<div><span>${k}</span><p>${v}</p></div>`).join('')}</div>
+      <div class="cs-meta">${c.meta.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>
+    </div>
     <div class="wrap cs-body">
-      <nav class="cs-index" aria-label="Sections">${secs.map((s, k) => `<a href="#${id}" data-k="${k}">${s.isBuild ? 'How it’s built' : s.h}</a>`).join('')}</nav>
       <div class="cs-secs">
-        ${secs.map((s, k) => `<section class="cs-sec${s.isBuild ? ' build' : ''}" data-k="${k}">
+        ${secs.map(s => s.items ? `<section class="cs-sec cs-more"><h2>${s.h}</h2><div class="cs-mini">${s.items.map(mini).join('')}</div></section>` : `<section class="cs-sec${s.isBuild ? ' build' : ''}">
           <div class="cs-text"><h2>${s.h}</h2>${s.p.map(t => `<p>${t}</p>`).join('')}
             ${s.links ? `<div class="cs-links">${s.links.map(([l, h]) => `<a class="btn sm lg i" href="${h}" target="_blank" rel="noopener">${l}${icon('arrow-up-right', 16)}</a>`).join('')}</div>` : ''}</div>
-          <div class="cs-media">${(s.media || []).map(mediaHTMLcs).join('')}${s.stat ? `<div class="cs-stat"><b>${s.stat[0]}</b><span>${s.stat[1]}</span></div>` : ''}</div>
+          <div class="cs-media">${sectionMedia(s.media)}${s.stat ? `<div class="cs-stat"><b>${s.stat[0]}</b><span>${s.stat[1]}</span></div>` : ''}</div>
         </section>`).join('')}
         ${c.quote ? `<figure class="cs-quote"><blockquote>“${c.quote[0]}”</blockquote><figcaption>${c.quote[1]}</figcaption></figure>` : ''}
-        <section class="cs-learned"><h2>What I’d take forward</h2><p>${c.learned}</p></section>
+        ${c.learned ? `<section class="cs-learned"><h2>What I’d take forward</h2><p>${c.learned}</p></section>` : ''}
       </div>
     </div>
     <a class="wrap cs-next" href="#${next.id}"><span>Next project</span><b>${next.title}</b><em>${next.org}</em></a>`;
@@ -2578,18 +2578,63 @@ function renderCase(id) {
     tr.addEventListener('scroll', () => requestAnimationFrame(show), { passive: true });
     $$('[data-car]', car).forEach(b => b.addEventListener('click', () => { const i = (at() + +b.dataset.car + imgs.length) % imgs.length; tr.scrollTo({ left: i * tr.clientWidth, behavior: RM ? 'auto' : 'smooth' }); }));
   });
-  // desktop: text holds while the visuals scroll past, and the index follows along
-  const idx = $$('.cs-index a', csRoot), sections = $$('.cs-sec', csRoot);
-  idx.forEach(a => a.addEventListener('click', e => { e.preventDefault(); sections[+a.dataset.k].scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }));
-  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) idx.forEach(a => a.classList.toggle('on', a.dataset.k === en.target.dataset.k)); }), { rootMargin: '-40% 0px -55% 0px' });
-  sections.forEach(s => io.observe(s));
-  if (!RM) {
-    const rv = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { rv.unobserve(en.target); en.target.animate([{ transform: 'translateY(28px)', opacity: .001 }, { transform: 'none', opacity: 1 }], { duration: 700, easing: SMOOTH }); } }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.cs-fig, .cs-stat, .cs-text', csRoot).forEach(n => { const r = n.getBoundingClientRect(); if (r.top > innerHeight) rv.observe(n); });
-  }
   const gc = $('canvas[data-globe]', csRoot);
   csGlobe = null;
-  if (gc) { gc.width = 1600; gc.height = 900; csGlobe = globeDrawer(gc); csGlobe(3); }
+  if (gc) { csGlobe = globeDrawer(gc); csGlobe(3); }
+}
+let cleanupCasePreviews;
+function setupCasePreviews() {
+  const videos = $$('video[data-preview-loop]', csRoot);
+  if (!videos.length || !('IntersectionObserver' in window)) return;
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({ target, intersectionRatio }) => {
+      if (!motion.matches && intersectionRatio >= .25) target.play().catch(() => {});
+      else target.pause();
+    });
+  }, { threshold: .25 });
+  const update = () => {
+    observer.disconnect();
+    videos.forEach(video => {
+      video.loop = !motion.matches;
+      if (motion.matches) video.pause();
+      else observer.observe(video);
+    });
+  };
+  motion.addEventListener('change', update);
+  update();
+  cleanupCasePreviews = () => {
+    motion.removeEventListener('change', update);
+    observer.disconnect();
+    videos.forEach(video => video.pause());
+  };
+}
+let cleanupCaseReveal;
+function setupCaseReveal() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const blocks = $$('.cs-glance, .cs-meta, .cs-note, .cs-text, .cs-sec > .cs-media > *, .cs-more h2, .cs-card, .cs-quote, .cs-learned, .cs-next', csRoot);
+  blocks.forEach(block => block.classList.add('cs-reveal', 'cs-reveal-pending'));
+
+  // Short covers can leave room for the overview at load. Wait for the reader’s first scroll.
+  const start = () => {
+    if (scrollY <= 0) return;
+    removeEventListener('scroll', start);
+    observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        target.classList.remove('cs-reveal-pending');
+        observer.unobserve(target);
+      });
+    }, { rootMargin: `0px 0px -${Math.round(innerHeight * .25)}px 0px` });
+    blocks.forEach(block => observer.observe(block));
+  };
+  let observer;
+  addEventListener('scroll', start, { passive: true });
+  cleanupCaseReveal = () => {
+    removeEventListener('scroll', start);
+    observer?.disconnect();
+  };
 }
 let csFrom = null;
 function goCase(id, from) {
@@ -2603,7 +2648,6 @@ function playCaseIn() {
   if (csFrom) {
     const to = cov.getBoundingClientRect();
     cov.animate([{ transformOrigin: 'top left', transform: `translate(${csFrom.left - to.left}px,${csFrom.top - to.top}px) scale(${csFrom.width / to.width},${csFrom.height / to.height})`, borderRadius: '20px' }, { transformOrigin: 'top left', transform: 'none' }], { duration: 760, easing: SMOOTH });
-    $$('.cs-head, .cs-meta, .cs-glance, .cs-note, .cs-body', csRoot).forEach((n, k) => n.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 260 + k * 60, easing: SMOOTH, fill: 'backwards' }));
   }
   csFrom = null;
 }
@@ -2616,15 +2660,23 @@ const views = $$('.view');
 function route() {
   const h = (location.hash || '').slice(1), v = ['work', 'about', 'contact'].includes(h) ? h : CASES[h] ? 'case' : 'home';
   if (v === VIEW && document.documentElement.dataset.view && (v !== 'case' || h === csId)) return;
+  cleanupCasePreviews?.();
+  cleanupCasePreviews = undefined;
+  cleanupCaseReveal?.();
+  cleanupCaseReveal = undefined;
   if (v === 'case') { csId = h; renderCase(h); }
   VIEW = v; document.documentElement.dataset.view = v;
   views.forEach(x => x.hidden = x.dataset.view !== v);
   if (sheet && !sheet.hidden) closeSheet();
-  scrollTo(0, 0);
+  scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  if (v === 'case') {
+    setupCaseReveal();
+    setupCasePreviews();
+  }
   us = v === 'home' ? 0 : 1; wobPrev = 0;
   const cur = views.find(x => !x.hidden);
   if (v === 'case' && csFrom) playCaseIn();
-  else if (!RM && cur) cur.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: SMOOTH });
+  else if (!RM && cur && v !== 'case') cur.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: SMOOTH });
   requestAnimationFrame(() => { gl?.drawText(); refractAll(); });
 }
 addEventListener('hashchange', route);
