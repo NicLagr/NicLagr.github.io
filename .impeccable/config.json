@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "resume-src/resume.html"
+        ],
+        "createdAt": "2026-12-01T03:12:59.257Z",
+        "reason": "Claude decided: one-page print résumé, leading matches the original PDF (11.7pt on 11pt) so it fits one page"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "/private/tmp/claude-502/-Users-nicolo-lagravinese-NicLagr-github-io/83bea8b1-adaf-4e1f-abb0-c6f0553c3ed6/scratchpad/resume/resume.html"
+        ],
+        "createdAt": "2026-12-01T03:12:59.306Z",
+        "reason": "Claude decided: one-page print résumé, leading matches the original PDF (11.7pt on 11pt) so it fits one page"
+      }
+    ]
+  }
+}
