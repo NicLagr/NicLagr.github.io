@@ -118,7 +118,7 @@ main{position:relative;z-index:2}
 #story{position:relative;height:520svh}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .hero-copy{position:absolute;left:var(--edge);right:var(--edge);top:clamp(108px,17vh,170px);bottom:clamp(76px,9vh,92px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.hero-title{margin:0;font:600 clamp(50px,10vw,172px)/.9 var(--display);letter-spacing:-.035em;max-width:12ch;text-wrap:balance;text-shadow:0 2px 40px rgba(0,30,40,.22)}
+.hero-title{margin:0;font:600 clamp(50px,7vw,112px)/.9 var(--display);letter-spacing:-.035em;max-width:12ch;text-wrap:balance;text-shadow:0 2px 40px rgba(0,30,40,.22)}
 .hero-title .hw{display:inline-block}
 #cubeAnchor{position:absolute;right:clamp(0px,5vw,100px);top:-10px;width:clamp(150px,23vw,350px);aspect-ratio:1;max-width:100%;pointer-events:none}
 .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
@@ -312,6 +312,7 @@ html.flat .fgrid .card{opacity:1!important;pointer-events:auto!important}
 .skip{position:fixed;left:16px;top:16px;z-index:100;padding:11px 18px;border:0;border-radius:999px;background:var(--abyss);color:var(--ink);font:500 14px var(--body);cursor:pointer;transform:translateY(-160%)}
 .skip:focus-visible{transform:none}
 .peek-cap{position:absolute;margin:0;font-size:13.5px;color:var(--ink-2);pointer-events:none;opacity:0}
+.peek-cap b{display:block;margin-bottom:3px;font:500 clamp(18px,1.5vw,22px)/1.2 var(--display);letter-spacing:-.01em;color:var(--ink)}
 html.flat .peek-cap{display:none}
 .about footer{position:relative;z-index:1;margin-top:clamp(80px,10vw,140px)}
 .sheet{overflow-y:auto}
@@ -1869,7 +1870,7 @@ const quads = [];   // screen-space corners of each cover, for clicks
 const WEATHER_I = FEAT.findIndex(p => p.id === 'weather-viz');
 cubeBtn.setAttribute('aria-label', `Open ${FEAT[0].title}`);
 const peekCap = $('#peekCap');
-peekCap.textContent = `${FEAT[0].title} · ${FEAT[0].org}`;
+peekCap.innerHTML = `<b>${FEAT[0].title}</b>${FEAT[0].org} · ${FEAT[0].year}`;
 cubeBtn.addEventListener('pointerenter', () => hovering = true);
 cubeBtn.addEventListener('pointerleave', () => hovering = false);
 cubeBtn.addEventListener('click', () => {
@@ -1974,10 +1975,12 @@ function frame(now) {
   if (pk > 0) {
     const tb = $('#heroTitle').getBoundingClientRect().bottom, fb = $('.hero-foot').getBoundingClientRect().top;
     const band = fb - tb, edge = parseFloat(getComputedStyle(heroCopy).left) || 48;
-    const pw = Math.min(clamp(W * .26, 260, 420), band * .72 / .6);
+    // cover + its two-line caption (~64px) sit together, centered in the band with a 24px margin each side
+    const CAP = 64, pw = Math.min(clamp(W * .38, 300, 620), (band - CAP - 48) / .6);
     if (pw >= 200) {
-      toWorld(W - edge - pw / 2, tb + band / 2, vPeek); peek = { w: pw * k_, h: pw * .6 * k_ };
-      peekCap.style.cssText = `left:${W - edge - pw}px;top:${tb + band / 2 + pw * .3 + 12}px;width:${pw}px;opacity:${pk}`;
+      const top = tb + (band - (pw * .6 + CAP)) / 2;
+      toWorld(W - edge - pw / 2, top + pw * .3, vPeek); peek = { w: pw * k_, h: pw * .6 * k_ };
+      peekCap.style.cssText = `left:${W - edge - pw}px;top:${top + pw * .6 + 12}px;width:${pw}px;opacity:${pk}`;
     }
   }
   if (!peek && peekCap.style.opacity !== '0') peekCap.style.opacity = '0';
