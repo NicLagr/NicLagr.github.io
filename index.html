@@ -488,12 +488,11 @@ h1[tabindex="-1"]{outline:none}
 .cs-frame img,.cs-frame video{display:block;max-width:100%;max-height:78vh;width:auto;height:auto}
 .cs-frame.bare{background:none;box-shadow:none;border-radius:0;overflow:visible}
 .cs-frame.bare img{filter:drop-shadow(0 28px 40px rgba(0,14,18,.55));border-radius:16px}
-.cs-frame:has(video),.rec-frame{width:100%}
+.rec-frame{width:100%}
 .cs-pair .cs-frame{width:fit-content;max-width:100%}
 .cs-pair .cs-frame.bare{justify-content:center}
 .cs-frame img,.cs-frame video{border-radius:inherit}
 .cs-fig figcaption{margin-top:10px;font-size:16px;line-height:1.45;color:var(--ink)}
-.cs-fig:has(> .cs-frame > video) > figcaption{align-self:center;text-align:center}
 .cs-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .cs-pair .cs-frame{align-items:center}
 .cs-pcol{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -2405,9 +2404,9 @@ function mediaHTMLcs(m) {
     <div class="cs-carbar"><figcaption>${m.carousel[0].cap}</figcaption><span class="cs-count">1 / ${m.carousel.length}</span>
       <button class="icon-btn lg i" data-car="-1" aria-label="Previous">${icon('arrow-right', 16)}</button><button class="icon-btn lg i" data-car="1" aria-label="Next">${icon('arrow-right', 16)}</button></div></figure>`;
   if (m.viz) return `<figure class="cs-fig"><div class="cs-frame rec-frame">${vizHTML(m.viz)}</div><figcaption>${m.cap ? m.cap + '. ' : ''}<span class="cs-rec">Recreation, made-up data</span></figcaption></figure>`;
-  if (m.video) return `<figure class="cs-fig"${m.maxW ? ` style="width:100%;max-width:${m.maxW};margin-inline:auto"` : ''}><div class="cs-frame"><video src="${m.video}"${m.cap ? ` aria-label="${altText(m.cap)}"` : ''} ${m.poster ? `poster="${m.poster}"` : ''} muted playsinline preload="metadata" ${m.controls ? 'controls data-preview-loop' : 'loop autoplay'}></video></div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
+  if (m.video) return `<figure class="cs-fig"${m.maxW ? ` style="width:100%;max-width:${m.maxW}"` : ''}><div class="cs-frame"><video src="${m.video}"${m.cap ? ` aria-label="${altText(m.cap)}"` : ''} ${m.poster ? `poster="${m.poster}"` : ''} muted playsinline preload="metadata" ${m.controls ? 'controls data-preview-loop' : 'loop autoplay'}></video></div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
   if (m.pair) return `<figure class="cs-fig"><div class="cs-pair">${m.pair.map(x => `<div class="cs-pcol"><span class="cs-plabel">${x.label}</span><div class="cs-frame${/\.webp$/.test(x.src) ? ' bare' : ''}"><img src="${x.src}" alt="${altText(x.label + (m.cap ? '. ' + m.cap : ''))}" loading="lazy"></div></div>`).join('')}</div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
-  return `<figure class="cs-fig"${m.maxW ? ` style="width:100%;max-width:${m.maxW};margin-inline:auto"` : ''}><div class="cs-frame${/\.webp$/.test(m.src) ? ' bare' : ''}"${m.maxW ? ' style="width:100%"' : ''}><img src="${m.src}" alt="${altText(m.cap)}" loading="lazy"></div>${m.cap ? `<figcaption>${m.cap}${m.mid ? '. <span class="cs-rec">Recreation</span>' : ''}</figcaption>` : ''}</figure>`;
+  return `<figure class="cs-fig"${m.maxW ? ` style="width:100%;max-width:${m.maxW}"` : ''}><div class="cs-frame${/\.webp$/.test(m.src) ? ' bare' : ''}"><img src="${m.src}" alt="${altText(m.cap)}" loading="lazy"></div>${m.cap ? `<figcaption>${m.cap}${m.mid ? '. <span class="cs-rec">Recreation</span>' : ''}</figcaption>` : ''}</figure>`;
 }
 /* ---------- lightbox: click any case study image to see it full size ---------- */
 const lbox = document.createElement('div');
