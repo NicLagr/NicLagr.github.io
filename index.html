@@ -1992,7 +1992,7 @@ function frame(now) {
     const CAP = 64, pw = Math.min(clamp(W * .38, 300, 620), (band - CAP - 48) / .6);
     if (pw >= 200) {
       const top = tb + (band - (pw * .6 + CAP)) / 2;
-      toWorld(W - edge - pw / 2, top + pw * .3, vPeek); peek = { w: pw * k_, h: pw * .6 * k_ };
+      toWorld(W - edge - pw / 2, top + pw * .3, vPeek); peek = { w: pw * k_, h: pw * .6 * k_, sw: pw, r: W - edge, b: top + pw * .6 };
       peekCap.style.cssText = `left:${W - edge - pw}px;top:${top + pw * .6 + 12}px;width:${pw}px;opacity:${Math.max(0, 1 - a * 2.2)}`;
     }
   }
@@ -2049,6 +2049,8 @@ function frame(now) {
     const tr = $('#heroTitle').getBoundingClientRect(), edge = parseFloat(getComputedStyle(heroCopy).left) || 48;
     hero.s = clamp(Math.min(W * .24, H * .44), 180, 420);
     hero.x = W - edge - hero.s * .5; hero.y = tr.top + tr.height * .5;
+    // with the peek showing, the drop rests on its lower-right corner, the same pose it takes on the ring's front cover
+    if (peek) { hero.s = peek.sw * .56; hero.x = Math.min(peek.r + hero.s * .02, W - hero.s * .42); hero.y = peek.b - hero.s * .2; }
   }
   const sl = $('#slot').getBoundingClientRect(), slot = { x: sl.left + sl.width / 2, y: sl.top + sl.height / 2, s: sl.width * .52 };
   const osz = Math.min(W * .27, H * .48);
