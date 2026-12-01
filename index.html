@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
-<style>html,body{margin:0}[hidden]{display:none!important}.tools,.handoff{display:none!important}</style>
+<style>html,body{margin:0}[hidden]{display:none!important}</style>
 <style>
 @font-face{font-family:'Clash Display';src:url(fonts/ClashDisplay-500.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Clash Display';src:url(fonts/ClashDisplay-600.woff2) format('woff2');font-weight:600;font-display:swap}
@@ -28,7 +28,7 @@
 :root{
   color-scheme:dark;
   --abyss:#062a33; --glacier:#8fe3e0; --mist:#eaf6f2; --sun:#f3d9a4;
-  --ink:#f3f9f7; --ink-2:rgba(236,247,243,.84); --ink-3:rgba(236,247,243,.62);
+  --ink:#f3f9f7; --ink-2:rgba(236,247,243,.93); --ink-3:rgba(236,247,243,.86);
   --display:'Clash Display','Avenir Next','Segoe UI',sans-serif;
   --body:'General Sans','Avenir Next','Segoe UI',sans-serif;
   --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
@@ -41,7 +41,7 @@ html{background:var(--abyss)}
 body{margin:0;background:var(--abyss);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 ::selection{background:rgba(143,227,224,.35)}
-:focus-visible{outline:2px solid rgba(143,227,224,.55);outline-offset:3px;border-radius:12px}
+:focus-visible{outline:2px solid var(--glacier);outline-offset:3px;border-radius:12px}
 html.nogl body{background:radial-gradient(120% 80% at 20% 0%,#0f5a6a 0%,transparent 60%),radial-gradient(90% 70% at 90% 60%,#1f6b47 0%,transparent 60%),var(--abyss)}
 
 #world{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
@@ -81,8 +81,6 @@ main{position:relative;z-index:2}
   box-shadow:inset 0 1px 0 #fff,inset 0 -9px 16px -9px rgba(14,111,120,.45),inset 0 10px 14px -10px #fff,0 12px 28px -14px rgba(0,20,24,.65),0 2px 5px rgba(0,20,24,.22)}
 .lg-milk::before{background:linear-gradient(180deg,#fff,rgba(255,255,255,.3) 50%,rgba(14,111,120,.3))}
 .lg-milk::after{background:radial-gradient(150px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.85),transparent 62%)}
-html.solid .lg{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#0c3a42}
-html.solid .lg-milk{background:#e6f5f0}
 
 .btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:999px;--r:999px;border:0;cursor:pointer;
   font:600 15px/1 var(--body);color:var(--ink);text-decoration:none;transition:transform .5s var(--spring),scale .3s var(--ease);white-space:nowrap}
@@ -161,11 +159,11 @@ html.flat .sel{margin-top:0;padding-top:40px}
 .fgrid .card .media,.all-grid .card .media{flex:none;height:auto!important;aspect-ratio:16/10}
 .fgrid .card:first-child{grid-column:1 / -1}
 .fgrid .card:first-child .media{aspect-ratio:21/9}
-.fgrid .card-body h3,.all-grid .card-body h3{font-size:clamp(20px,1.7vw,26px)}
+.fgrid .card-body :is(h2,h3),.all-grid .card-body :is(h2,h3){font-size:clamp(20px,1.7vw,26px)}
 .fgrid .card-body,.all-grid .card-body{padding-top:16px}
 
 /* cards */
-.card{--r:28px;--ta:.26;--top:.1;padding:8px;cursor:pointer;display:flex;flex-direction:column;min-height:0;
+.card{--r:28px;--ta:.26;--top:.1;padding:8px;cursor:pointer;color:inherit;text-decoration:none;display:flex;flex-direction:column;min-height:0;
   transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));transition:transform .55s var(--spring)}
 .card:hover{--lift:-4px}
 .card .media{position:relative;flex:1;min-height:0;border-radius:20px;overflow:hidden;background:#0a3d47;isolation:isolate}
@@ -175,7 +173,7 @@ html.flat .sel{margin-top:0;padding-top:40px}
 .card .go{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:999px;--r:999px;display:grid;place-items:center;z-index:3;opacity:0;transform:scale(.7);transition:opacity .3s,transform .5s var(--spring)}
 .card:hover .go,.card:focus-visible .go{opacity:1;transform:none}
 .card-body{padding:12px 8px 4px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.card-body h3{margin:0;font:500 clamp(18px,1.5vw,22px)/1.15 var(--display);letter-spacing:-.01em}
+.card-body :is(h2,h3){margin:0;font:500 clamp(18px,1.5vw,22px)/1.15 var(--display);letter-spacing:-.01em}
 .card-body span{font:500 11.5px var(--mono);color:var(--ink-3);white-space:nowrap}
 .card-sub{margin:0;padding:0 8px 6px;color:var(--ink-2);font-size:14.5px;line-height:1.45}
 
@@ -242,26 +240,7 @@ footer a{color:var(--ink-2);text-decoration:none}
 .sheet .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .sheet .x{position:absolute;top:22px;right:22px;z-index:5}
 
-/* ================= prototype chrome ================= */
-.tools{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:65;display:flex;gap:4px;padding:4px;--r:999px;align-items:center}
-.tools .beat{font:500 11.5px var(--mono);color:var(--ink-3);padding:0 10px 0 12px;white-space:nowrap;min-width:116px}
-.tools .beat b{color:var(--glacier);font-weight:500}
-.tools button{border:0;background:none;color:var(--ink-2);font:500 12.5px/1 var(--body);padding:9px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.tools button[aria-pressed=true]{background:rgba(255,255,255,.16);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:80;--r:999px;padding:12px 18px;font:500 14px var(--body);display:flex;gap:8px;align-items:center}
-.handoff{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);z-index:64;width:min(420px,calc(100vw - 32px));max-height:72vh;overflow:auto;--r:24px;padding:20px}
-.handoff h4{margin:0 0 4px;font:500 20px var(--display)}
-.handoff>p{margin:0;font-size:13.5px;color:var(--ink-2)}
-.handoff ol{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
-.handoff li{display:grid;grid-template-columns:70px 1fr;gap:10px;font-size:13px;line-height:1.5;color:var(--ink-2)}
-.handoff li b{display:block;color:var(--ink);font-weight:500}
-.handoff li span{font:500 11px var(--mono);color:var(--glacier);padding-top:2px}
-.handoff dl{margin:16px 0 0;display:grid;gap:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
-.handoff dt{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--glacier)}
-.handoff dd{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--ink-2)}
-.spec-tag{position:absolute;z-index:20;top:-13px;left:14px;padding:5px 9px;border-radius:7px;background:#8fe3e0;color:#052a30;font:500 10.5px/1 var(--mono);white-space:nowrap;pointer-events:none}
-html:not(.notes) .spec-tag{display:none}
-html.notes [data-spec]{outline:1px dashed rgba(143,227,224,.85);outline-offset:6px}
 
 /* ================= flat tier: phones and reduced motion ================= */
 html.flat #story{height:auto}
@@ -304,7 +283,7 @@ html.flat .fgrid .card{opacity:1!important;pointer-events:auto!important}
 .card .media{border-radius:18px;box-shadow:0 18px 40px -24px rgba(0,16,20,.7)}
 .card .media::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.35);background:none}
 .card-body{padding:12px 2px 0;align-items:baseline}
-.card-body h3{font:500 clamp(17px,1.35vw,20px)/1.2 var(--display)}
+.card-body :is(h2,h3){font:500 clamp(17px,1.35vw,20px)/1.2 var(--display)}
 .card-sub{padding:3px 2px 0;font-size:14px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .more-sec{padding-block:28px 0}
 .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -315,7 +294,7 @@ html.flat .fgrid .card{opacity:1!important;pointer-events:auto!important}
 .about-photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -30px rgba(0,16,20,.8)}
 .about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .about-photo::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.4)}
-.about-text h2{margin:0;font:500 clamp(36px,4.2vw,60px)/1 var(--display);letter-spacing:-.025em}
+.about-text h1{margin:0;font:500 clamp(36px,4.2vw,60px)/1 var(--display);letter-spacing:-.025em}
 .about-text p{margin:18px 0 0;font-size:clamp(17px,1.35vw,19px);line-height:1.55;color:var(--ink-2);max-width:52ch}
 .about-label{margin:52px 0 16px}
 .xp{display:flex;flex-direction:column;gap:10px}
@@ -326,6 +305,14 @@ html.flat .fgrid .card{opacity:1!important;pointer-events:auto!important}
 .contact-links{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:14px;font-size:15px}
 .contact-links a,.contact-links button{color:var(--ink);text-decoration:none;background:none;border:0;padding:0 0 2px;font:inherit;cursor:pointer;border-bottom:1px solid rgba(236,247,243,.3);transition:border-color .3s}
 .contact-links a:hover,.contact-links button:hover{border-color:var(--ink)}
+.contact-links a,.contact-links button,.foot-links a{position:relative}
+.hero-foot .meta,.card .card-body span,.card-sub{color:var(--ink-2)}
+.contact-links a::after,.contact-links button::after,.foot-links a::after{content:'';position:absolute;inset:-11px -8px}
+.links a::after{content:'';position:absolute;inset:-5px 0}
+.skip{position:fixed;left:16px;top:16px;z-index:100;padding:11px 18px;border:0;border-radius:999px;background:var(--abyss);color:var(--ink);font:500 14px var(--body);cursor:pointer;transform:translateY(-160%)}
+.skip:focus-visible{transform:none}
+.peek-cap{position:absolute;margin:0;font-size:13.5px;color:var(--ink-2);pointer-events:none;opacity:0}
+html.flat .peek-cap{display:none}
 .about footer{position:relative;z-index:1;margin-top:clamp(80px,10vw,140px)}
 .sheet{overflow-y:auto}
 .sheet .panel{max-height:none;overflow:visible;width:min(920px,100%)}
@@ -424,11 +411,12 @@ html[data-view]:not([data-view="home"]).scrolled .wordmark{opacity:0!important;p
 .about-rows{grid-column:2}
 @media (max-width:820px){ .about-rows{grid-column:1} }
 @media (max-width:820px){ .about-more{grid-template-columns:1fr} .life-hint{display:none} }
+@media (max-width:820px){ .contact-links{gap:22px 24px} .card-sub{white-space:normal} .card .card-body span{white-space:normal;max-width:45%;text-align:right} }
 
 /* ---------- case study ---------- */
 body::before{content:'';position:fixed;left:0;right:0;top:0;height:110px;z-index:49;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(180deg,rgba(4,26,32,.8) 0%,rgba(4,26,32,.45) 55%,rgba(4,26,32,0) 100%)}
-html.scrolled:not([data-view="home"]) body::before{opacity:1}
-html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!important}
+html.scrolled:not([data-view="home"]) body::before,html.flat.scrolled body::before{opacity:1}
+h1[tabindex="-1"]{outline:none}
 .cs-view{--cs-top:clamp(72px,11svh,116px);padding-block:var(--cs-top) 0}
 .cs-hero{display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(16px,3svh,36px);height:calc(100svh - var(--cs-top) - 20px)}
 .cs-cover-slot{container-type:size;min-width:0}
@@ -542,6 +530,9 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
 .cs-next b{font:600 clamp(26px,3vw,42px)/1.1 var(--display);letter-spacing:-.02em;color:var(--ink);transition:color .3s}
 .cs-next em{font-style:normal;font-size:14px;color:var(--ink-3)}
 .cs-next:hover b{color:var(--glacier)}
+.cs-hire{margin-top:clamp(64px,9vw,128px)}
+.cs-hire h2{margin:0;max-width:16ch;font:600 clamp(30px,3.6vw,52px)/1.02 var(--display);letter-spacing:-.025em}
+.cs-hire .contact-links{margin-top:18px}
 /* recreations */
 .rec-frame{background:linear-gradient(160deg,#0c4452,#06262e);aspect-ratio:16/10;align-items:stretch}
 .cs-cover .rec-tag,.rec-frame .rec-tag{position:absolute;right:12px;bottom:12px;z-index:3;padding:6px 10px;border-radius:999px;font:500 10.5px/1 var(--mono);letter-spacing:.04em;color:var(--ink);background:rgba(3,20,24,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
@@ -627,14 +618,16 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
 <div class="grain" id="grain" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="filters"></defs></svg>
 
+<button type="button" class="skip" id="skip">Skip to content</button>
 <a class="wordmark" href="#home">Nicolò Lagravinese</a>
-<header class="nav" id="nav" data-spec="Framer · NavBar · Work / About, cube slot is a home button">
+<header class="nav" id="nav">
   <button class="slot" id="slot" aria-label="Back to top"></button>
   <nav class="links lg lr" aria-label="Sections">
     <span class="lens" id="navLens"></span>
     <a href="#work" data-s="work">Work</a>
     <a href="#about" data-s="about">About</a>
     <a href="#contact" data-s="contact">Contact</a>
+    <a href="Nicolo_Lagravinese_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
   </nav>
 </header>
 <button id="cubeBtn" aria-label="Glass cube. Each face is a project."></button>
@@ -642,7 +635,7 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
 
 <main>
 <div class="view" data-view="home">
-  <section id="story" data-spec="Framer · Sticky section 400vh · drives the liquid component">
+  <section id="story">
     <div class="stage" id="stage">
       <div class="hero-copy" id="heroCopy">
         <div style="position:relative">
@@ -655,19 +648,20 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
         </div>
       </div>
 
-      <div class="caption" id="facePanel" data-spec="Framer · Caption · 5 variants">
+      <div class="caption" id="facePanel">
         <p class="fp-org" id="fpOrgLabel"></p>
         <h2 class="fp-title" id="fpTitle"></h2>
         <p class="fp-line" id="fpLine"></p>
         <span id="railLens" hidden></span>
       </div>
 
+      <p class="peek-cap" id="peekCap" aria-hidden="true"></p>
       <div id="coverHit" aria-hidden="true"></div>
     </div>
   </section>
   <section class="wrap sel" id="selSec">
-    <div class="ugrid-head" id="selected"><span class="label">Selected work</span></div>
-    <div class="fgrid" id="fgrid" data-spec="Framer · CMS grid · Featured = true"></div>
+    <div class="ugrid-head" id="selected"><h2 class="label">Selected work</h2></div>
+    <div class="fgrid" id="fgrid"></div>
   </section>
 
   <div class="wrap all-row"><a class="more-link" href="#work">See all work<span data-ico="arrow-right"></span></a></div>
@@ -679,31 +673,31 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
       <a class="more-link" href="#about">More about me<span data-ico="arrow-right"></span></a>
     </div>
   </section>
-<footer class="wrap site-footer"><span>Nicolò Lagravinese, 2026</span><span class="foot-links"><a href="#contact">Email</a><a href="https://www.linkedin.com/in/nicolo-lagravinese/" target="_blank" rel="noopener">LinkedIn</a><a href="Nicolo_Lagravinese_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span></footer>
+<footer class="wrap site-footer"><span>Nicolò Lagravinese, 2026</span><span class="foot-links"><a href="mailto:nlagravinese@gmail.com">Email</a><a href="https://www.linkedin.com/in/nicolo-lagravinese/" target="_blank" rel="noopener">LinkedIn</a><a href="Nicolo_Lagravinese_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span></footer>
 </div>
 
 <section class="view view-page" data-view="work" id="work" hidden>
   <div class="wrap">
     <h1 class="page-title">Work</h1>
     <p class="page-sub">Ten projects, from a contract and two co-ops to things I built on my own.</p>
-    <div class="all-grid" id="allGrid" data-spec="Framer · CMS collection · all projects"></div>
+    <div class="all-grid" id="allGrid"></div>
   </div>
-<footer class="wrap site-footer"><span>Nicolò Lagravinese, 2026</span><span class="foot-links"><a href="#contact">Email</a><a href="https://www.linkedin.com/in/nicolo-lagravinese/" target="_blank" rel="noopener">LinkedIn</a><a href="Nicolo_Lagravinese_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span></footer>
+<footer class="wrap site-footer"><span>Nicolò Lagravinese, 2026</span><span class="foot-links"><a href="mailto:nlagravinese@gmail.com">Email</a><a href="https://www.linkedin.com/in/nicolo-lagravinese/" target="_blank" rel="noopener">LinkedIn</a><a href="Nicolo_Lagravinese_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span></footer>
 </section>
 
 <section class="view view-page about" data-view="about" id="about" hidden>
     <div class="about-bg" aria-hidden="true"><img id="aboutImg" src="img/life/bg.jpg" alt=""></div>
-    <div class="wrap about-wrap" data-spec="Framer · About page">
+    <div class="wrap about-wrap">
       <div class="about-photo" id="aboutPortrait"><img src="img/life/portrait.jpg" alt="Nicolò on a rooftop at night, city skyline behind him"></div>
       <div class="about-text">
-        <h2>Hey, I’m Nicolò.</h2>
+        <h1>Hey, I’m Nicolò.</h1>
         <p>I’m a product designer who builds: I design the experience and ship it in code. Most recently I was a design engineer at Noto, and before that two co-ops, at GE Aerospace and Tulip Interfaces, plus a CRM I built and still run for a local jewelry store.</p>
         <p>I grew up in awe of console interfaces, and what stayed with me was how much a single object could hold. I’ve made three small games in Unity, and I study Computer Science and Interaction Design at Northeastern, with a minor in History.</p>
         <p class="now"><span class="about-label">Currently</span>Finishing my degree and starting new projects, keeping each one fluid from first idea to launch and after.</p>
       </div>
     </div>
 
-    <div class="wrap life" data-spec="Framer · code component · photo trail">
+    <div class="wrap life">
       <div class="life-head"><span class="about-label">Outside work</span><span class="life-hint">Move across to see more</span></div>
       <div class="life-pad" id="lifePad" aria-label="Photos from outside work"></div>
     </div>
@@ -732,15 +726,15 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
         </div>
       </div>
     </div>
-<footer class="wrap site-footer"><span>Nicolò Lagravinese, 2026</span><span class="foot-links"><a href="#contact">Email</a><a href="https://www.linkedin.com/in/nicolo-lagravinese/" target="_blank" rel="noopener">LinkedIn</a><a href="Nicolo_Lagravinese_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span></footer>
+<footer class="wrap site-footer"><span>Nicolò Lagravinese, 2026</span><span class="foot-links"><a href="mailto:nlagravinese@gmail.com">Email</a><a href="https://www.linkedin.com/in/nicolo-lagravinese/" target="_blank" rel="noopener">LinkedIn</a><a href="Nicolo_Lagravinese_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span></footer>
 </section>
 
 <section class="view view-page cs-view" data-view="case" id="case" hidden><article id="csRoot"></article>
-  <footer class="wrap site-footer"><span>Nicolò Lagravinese, 2026</span><span class="foot-links"><a href="#contact">Email</a><a href="https://www.linkedin.com/in/nicolo-lagravinese/" target="_blank" rel="noopener">LinkedIn</a><a href="Nicolo_Lagravinese_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span></footer>
+  <footer class="wrap site-footer"><span>Nicolò Lagravinese, 2026</span><span class="foot-links"><a href="mailto:nlagravinese@gmail.com">Email</a><a href="https://www.linkedin.com/in/nicolo-lagravinese/" target="_blank" rel="noopener">LinkedIn</a><a href="Nicolo_Lagravinese_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span></footer>
 </section>
 
 <section class="view view-page contact-page" data-view="contact" id="contact" hidden>
-  <div class="wrap contact-wrap" data-spec="Framer · Contact page">
+  <div class="wrap contact-wrap">
     <h1 class="contact-title">Hiring a product designer?<br>Let’s talk.</h1>
     <button class="email-big" id="copyBig" type="button"><span>nlagravinese@gmail.com</span><span class="hint">Copy</span></button>
     <p class="avail">Graduating December 2026. Open to full-time from January 2027.</p>
@@ -759,29 +753,6 @@ html[data-view="case"] .tools,html[data-view="case"] .handoff{display:none!impor
   <div class="panel lg lg-thick" id="sheetPanel"></div>
 </div>
 
-<div class="tools lg" role="group" aria-label="Prototype options">
-  <button id="tNotes" aria-pressed="false">Build notes</button>
-</div>
-<aside class="handoff lg lg-thick" id="handoff" hidden aria-label="Build notes">
-  <h4>How this gets built</h4>
-  <div style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap"><span class="beat" id="beat" aria-live="off" style="padding:0;min-width:0">Now <b>Hero</b></span><button class="btn sm lg i" id="tSolid" aria-pressed="false" style="margin-left:auto">Reduce transparency</button></div>
-  <ol>
-    <li><span>0 to 10</span><div><b>Hero</b>The soft glass cube bends the headline. The covers sweep in from the right as the text fades.</div></li>
-    <li><span>10 to 70</span><div><b>Ring</b>Featured covers on the inside of a big cylinder, camera inside it. The ring follows a smoothed scroll, slows near each project and gently settles on the nearest one when you stop. The object sits on the front cover’s corner, morphs per project and bends the cover behind it.</div></li>
-    <li><span>70 to 90</span><div><b>Land</b>Covers flatten and settle into the Work grid one by one. The object turns back into the soft cube and floats into the nav.</div></li>
-    <li><span>after</span><div><b>Page</b>The grid, then About with contact at the end. The docked cube is a home button.</div></li>
-  </ol>
-  <dl>
-    <dt>Framer</dt>
-    <dd>One code component draws the ring and the object (three.js). It reads scroll progress from its sticky section with Framer Motion’s useScroll. Its five covers (image, title, link) are set in the component’s property controls.</dd>
-    <dt>Native Framer</dt>
-    <dd>Caption, rail, buttons, nav and the grid are normal layers. The caption learns the front project from a shared store override, and each cover links to its CMS page.</dd>
-    <dt>The forms</dt>
-    <dd>Drop, wing profile with airflow lines, signpost, ripples, ring with a pear stone, nest with an egg. Each keeps a drop somewhere in it. Smooth primitives with a soft blend.</dd>
-    <dt>Phones and reduced motion</dt>
-    <dd>No ring and no pinning. The object cycles through the forms in the hero (reduced motion holds the cube) and the five projects are a normal grid.</dd>
-  </dl>
-</aside>
 
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
@@ -983,18 +954,20 @@ const mediaInner = (p, clone) => {
 };
 
 /* ---------- cards ---------- */
-const cardHTML = p => `
-  <div class="card" role="button" tabindex="0" data-id="${p.id}" aria-label="${p.title}, open project">
+const cardHTML = (p, hx = 'h3') => `
+  <a class="card" href="#${p.id}" data-id="${p.id}">
     <div class="media">${mediaInner(p)}<span class="go lg">${icon('arrow-up-right', 16)}</span></div>
-    <div class="card-body"><h3>${p.title}</h3><span>${p.org}</span></div>
+    <div class="card-body"><${hx}>${p.title}</${hx}><span>${p.org}</span></div>
     <p class="card-sub">${p.line} · ${p.year}</p>
-  </div>`;
+  </a>`;
 const fgrid = $('#fgrid');
-fgrid.innerHTML = FEAT.map(p => cardHTML(p)).join('');
-$('#allGrid').innerHTML = PROJECTS.map(p => cardHTML(p)).join('');
+// the home grid keeps only the top picks; the other ring covers fade out instead of landing
+const SEL = ['noto', 'weather-viz', 'jewelry-crm'];
+fgrid.innerHTML = FEAT.filter(p => SEL.includes(p.id)).map(p => cardHTML(p)).join('');
+$('#allGrid').innerHTML = PROJECTS.map(p => cardHTML(p, 'h2')).join('');
 $$('#allGrid .card').forEach((c, i) => { const p = PROJECTS[i]; if (!p.img) $('.media', c).insertAdjacentHTML('afterbegin', mediaInner(p, true)); });
-FEAT.forEach(p => { if (!p.img) $(`.card[data-id="${p.id}"] .media`, fgrid).prepend(coverCanvas[p.id].cv); });
-const fcards = $$('.card', fgrid);
+FEAT.forEach(p => { if (!p.img && SEL.includes(p.id)) $(`.card[data-id="${p.id}"] .media`, fgrid).prepend(coverCanvas[p.id].cv); });
+const fcards = $$('.card', fgrid), fcardOf = FEAT.map(p => $(`.card[data-id="${p.id}"]`, fgrid));
 
 /* ---------- Card hover: a liquid glass lens follows the cursor and magnifies the cover ---------- */
 const LensFX = (() => {
@@ -1109,8 +1082,8 @@ document.addEventListener('pointermove', e => {
   if (el) { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
 }, { passive: true });
 document.addEventListener('pointerout', e => { const c = e.target.closest?.('.card'); if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); } });
-document.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openSheet(byId(c.dataset.id), c); });
-document.addEventListener('keydown', e => { const c = e.target.closest?.('.card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSheet(byId(c.dataset.id), c); } });
+// cards are real links: cmd/ctrl/shift-click opens a new tab, a plain click morphs into the case study
+document.addEventListener('click', e => { const c = e.target.closest('.card'); if (!c || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); openSheet(byId(c.dataset.id), c); });
 
 /* ---------- sheet (card morphs into it) ---------- */
 const sheet = $('#sheet'), panel = $('#sheetPanel');
@@ -1122,33 +1095,6 @@ function morph(el, from, dur, reverse) {
   return el.animate(reverse ? k.reverse() : k, { duration: dur, easing: SMOOTH, fill: 'both' });
 }
 function openSheet(p, from) { goCase(p.id, from); }
-function openSheetOld(p, from) {
-  sheetFrom = from;
-  panel.style.setProperty('--acc', p.acc);
-  panel.innerHTML = `
-    <button class="icon-btn lg x i" data-close aria-label="Close">${icon('x', 18)}</button>
-    <div class="media">${mediaInner(p, true)}</div>
-    <div class="inner">
-      <div>
-        <h3 id="sheetTitle">${p.title}</h3>
-        <p class="sub">${p.line}</p>
-        <p class="meta">${p.role} · ${p.org} · ${p.year}</p>
-      </div>
-      <div>
-        <ul>${p.hi2.map(h => `<li>${h}</li>`).join('')}</ul>
-        <a class="btn sm lg lg-milk i" href="${CS(p.id)}" target="_blank" rel="noopener">Read the case study ${icon('arrow-up-right', 16)}</a>
-      </div>
-    </div>`;
-  sheet.hidden = false;
-  document.documentElement.style.overflow = 'hidden';
-  refractAll();
-  if (!RM && from) {
-    morph(panel, from.getBoundingClientRect(), 620).finished.then(a => a.cancel?.());
-    $('.inner', panel).animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 220, easing: SMOOTH, fill: 'backwards' });
-    $('.scrim', sheet).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
-  }
-  $('.x', panel).focus({ preventScroll: true });
-}
 function closeSheet() {
   if (sheet.hidden) return;
   const done = () => { sheet.hidden = true; panel.getAnimations().forEach(a => a.cancel()); document.documentElement.style.overflow = ''; sheetFrom?.focus?.({ preventScroll: true }); };
@@ -1195,13 +1141,14 @@ showFace(0, false);
 hydrateIcons();
 const toast = msg => {
   const t = document.createElement('div'); t.className = 'toast lg lg-thick'; t.setAttribute('role', 'status');
-  t.innerHTML = icon('check', 16) + msg; document.body.appendChild(t);
+  document.body.appendChild(t); requestAnimationFrame(() => { t.innerHTML = icon('check', 16) + msg; });
   t.animate([{ opacity: 0, transform: 'translate(-50%,10px)' }, { opacity: 1, transform: 'translate(-50%,0)' }], { duration: 300, easing: SPRING });
   setTimeout(() => t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).finished.then(() => t.remove()), 1800);
 };
-async function copyEmail() {
+async function copyEmail(e) {
+  const text = e.currentTarget.querySelector('span');
   try { await navigator.clipboard.writeText('nlagravinese@gmail.com'); toast('Email copied'); }
-  catch { const r = document.createRange(); r.selectNodeContents($('#emailText')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Email selected'); }
+  catch { const r = document.createRange(); r.selectNodeContents(text); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Email selected'); }
 }
 $('#copyBtn').addEventListener('click', copyEmail);
 $('#copyBig').addEventListener('click', copyEmail);
@@ -1416,10 +1363,6 @@ if (touchOnly) {
     lastLX = x; lastLY = y; dropPhoto(x, y, true);
   });
 }
-$$('[data-spec]').forEach(el => { const t = document.createElement('span'); t.className = 'spec-tag'; t.textContent = el.dataset.spec; el.appendChild(t); });
-const toggle = (btn, cls, extra) => btn.addEventListener('click', () => { const on = document.documentElement.classList.toggle(cls); btn.setAttribute('aria-pressed', on); extra?.(on); });
-toggle($('#tNotes'), 'notes', on => $('#handoff').hidden = !on);
-toggle($('#tSolid'), 'solid', () => refractAll());
 { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), d = x.createImageData(128, 128);
   for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
   x.putImageData(d, 0, 0); $('#grain').style.backgroundImage = `url(${c.toDataURL()})`; }
@@ -1450,7 +1393,7 @@ function dispMap(w, h, r, band) {
   return c.toDataURL();
 }
 function refract(el) {
-  if (!REFRACT || document.documentElement.classList.contains('solid')) { el.style.backdropFilter = el.style.webkitBackdropFilter = ''; return; }
+  if (!REFRACT) { el.style.backdropFilter = el.style.webkitBackdropFilter = ''; return; }
   const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
   if (!w || !h || (el._rw === w && el._rh === h)) return;
   el._rw = w; el._rh = h;
@@ -1481,7 +1424,7 @@ const PH = { hero: .10, turn: .70, square: .78, unfold: .88 };
 const STEP = (PH.turn - PH.hero - .04) / Math.max(FEAT.length - 1, 1);
 const storyY = u => story.offsetTop + u * (story.offsetHeight - innerHeight);
 const go = y => scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
-const goFace = i => FLAT ? openSheet(FEAT[i], fcards[i]) : go(storyY(PH.hero + i * STEP));
+const goFace = i => FLAT ? openSheet(FEAT[i], fcardOf[i]) : go(storyY(PH.hero + i * STEP));
 const goWork = () => FLAT ? $('#selected').scrollIntoView({ behavior: 'smooth' }) : go(storyY(1));
 
 /* ---------- nav menu (docked cube) ---------- */
@@ -1875,7 +1818,8 @@ function initGL() {
     drawText();
   }
   function drawText() {
-    const w = W(), words = $$('.hero-title .hw'); if (!words.length) return;
+    // skip while home is hidden: a zero-height canvas makes WebGL throw "no canvas"; route() redraws on return
+    const w = W(), words = $$('.hero-title .hw'); if (!words.length || !heroCopy.offsetHeight) return;
     const hcR = heroCopy.getBoundingClientRect();
     const base = FLAT ? hcR.top + scrollY : heroCopy.offsetTop;
     const hh = base + heroCopy.offsetHeight, d = RTS * 1.4;
@@ -1910,7 +1854,6 @@ function initGL() {
 const anchor = $('#cubeAnchor'), cubeBtn = $('#cubeBtn'), facePanel = $('#facePanel'), ugHead = $('.ugrid-head'), coverHit = $('#coverHit');
 const sections = ['about'].map(id => document.getElementById(id));
 const navLinks = $$('.links a[data-s]');
-const beatEl = $('#beat b');
 let mouse = { x: 0, y: 0 }, last = performance.now(), introStart = null, prevAct = undefined, curFace = 0, frameN = 0, hovering = false;
 const accent = new THREE.Color('#8fe3e0'), accTarget = new THREE.Color(), tint = new THREE.Color('#bfeeea'), tintTarget = new THREE.Color(), WHITE = new THREE.Color('#ffffff');
 addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; mouse.px = e.clientX; mouse.py = e.clientY; mouse.seen = true; }, { passive: true });
@@ -1918,12 +1861,15 @@ const pull = new THREE.Vector3(), pullV = new THREE.Vector3(), pullT = new THREE
 const wpp = () => (2 * gl.camZ * gl.tanH) / innerHeight;
 const toWorld = (x, y, out) => { const k = wpp(); return out.set((x - innerWidth / 2) * k, -(y - innerHeight / 2) * k, 0); };
 const toScreen = v => { const p = v.clone().project(gl.bgCam); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight]; };
-const rotM4 = new THREE.Matrix4(), eTmp = new THREE.Euler(), vC = new THREE.Vector3(), vTmp = new THREE.Vector3();
+const rotM4 = new THREE.Matrix4(), eTmp = new THREE.Euler(), vC = new THREE.Vector3(), vTmp = new THREE.Vector3(), vPeek = new THREE.Vector3();
 const N = FEAT.length, RING_R = 6;
 let box = null, wobV = 0, wobPrev = 0, yawAcc = 0, us = 0, hoverCover = -1;
 const quads = [];   // screen-space corners of each cover, for clicks
 
-cubeBtn.setAttribute('aria-label', 'Liquid glass object. Opens the project it is showing.');
+const WEATHER_I = FEAT.findIndex(p => p.id === 'weather-viz');
+cubeBtn.setAttribute('aria-label', `Open ${FEAT[0].title}`);
+const peekCap = $('#peekCap');
+peekCap.textContent = `${FEAT[0].title} · ${FEAT[0].org}`;
 cubeBtn.addEventListener('pointerenter', () => hovering = true);
 cubeBtn.addEventListener('pointerleave', () => hovering = false);
 cubeBtn.addEventListener('click', () => {
@@ -1989,8 +1935,6 @@ function frame(now) {
     fcards.forEach(c => { c.style.opacity = co; c.style.pointerEvents = co > .5 ? 'auto' : 'none'; });
     showFace(curFace, true);
   }
-  const beat = FLAT ? 'Flat' : us < PH.hero ? 'Hero' : us < PH.turn ? 'Ring' : us < .995 ? 'Land' : 'Page';
-  beatEl.textContent = beat + (us > .001 && us < .995 ? ` · ${Math.round(us * 100)}%` : '');
 
   nav.style.setProperty('--dock', dock.toFixed(3));
   $('.wordmark').style.opacity = 1 - sm(0, .6, dock);
@@ -2006,7 +1950,7 @@ function frame(now) {
 
   const wcv = coverCanvas['weather-viz'];
   const weatherOn = !RM && frameN % 2 === 0 && (FLAT ? wcv.cv.getBoundingClientRect().top < H : us > .03);
-  if (weatherOn) { wcv.draw(t); if (gl) gl.covers.forEach(c => c[0].tex.needsUpdate = true); }
+  if (weatherOn) { wcv.draw(t); if (gl) gl.covers.forEach(c => c[WEATHER_I].tex.needsUpdate = true); }
 
   if (!gl) { requestAnimationFrame(frame); return; }
   const L = gl.lu, k_ = wpp();
@@ -2021,15 +1965,38 @@ function frame(now) {
   if (!FLAT) { facePanel.style.left = (W / 2 - cw / k_ / 2) + 'px'; facePanel.style.top = (H * .45 + ch / k_ / 2 + 22) + 'px'; facePanel.style.width = (cw / k_ * .72) + 'px'; }
   let front = null;
   quads.length = 0;
+  // peek: at load the first project already sits, small, in the empty band under the headline,
+  // and grows into the front of the ring on the first scroll
+  const pk = FLAT ? 0 : 1 - a;
+  let peek = null;
+  if (pk > 0) {
+    const tb = $('#heroTitle').getBoundingClientRect().bottom, fb = $('.hero-foot').getBoundingClientRect().top;
+    const band = fb - tb, edge = parseFloat(getComputedStyle(heroCopy).left) || 48;
+    const pw = Math.min(clamp(W * .26, 260, 420), band * .72 / .6);
+    if (pw >= 200) {
+      toWorld(W - edge - pw / 2, tb + band / 2, vPeek); peek = { w: pw * k_, h: pw * .6 * k_ };
+      peekCap.style.cssText = `left:${W - edge - pw}px;top:${tb + band / 2 + pw * .3 + 12}px;width:${pw}px;opacity:${pk}`;
+    }
+  }
+  if (!peek && peekCap.style.opacity !== '0') peekCap.style.opacity = '0';
   if (!FLAT) {
     FEAT.forEach((p, i) => {
-      const th = (i - kk + sweep) * stepA;
+      const th = (i - kk + (i === 0 && peek ? 0 : sweep)) * stepA;
       let x = RING_R * Math.sin(th), z = RING_R - RING_R * Math.cos(th), y = ringY, ry = -th, w = cw, h = ch, bend = 1;
       let dim = clamp(Math.abs(th) * .55, 0, .7), alpha = ringO * (1 - sm(1.2, 1.6, Math.abs(th)));
+      if (i === 0 && peek) {
+        x = lerp(x, vPeek.x, pk); y = lerp(y, vPeek.y, pk); z = lerp(z, 0, pk); ry = lerp(ry, 0, pk);
+        w = lerp(w, peek.w, pk); h = lerp(h, peek.h, pk); bend = 1 - pk; dim = lerp(dim, 0, pk);
+        alpha = Math.max(alpha, pk);
+      }
       // land: leave the ring for the matching grid cell, flattening on the way
       const lt = sm(PH.turn + i * .016, PH.unfold + .04 + i * .01, us), le = 1 - Math.pow(1 - lt, 3);
-      if (lt > 0) {
-        const mr = $('.media', fcards[i]).getBoundingClientRect();
+      if (lt > 0 && !fcardOf[i]) {
+        // not in the grid: sink back into the dark and fade
+        const out = sm(0, .4, lt);
+        z -= 2 * out; dim = lerp(dim, .7, out); alpha = lerp(alpha, 0, out);
+      } else if (lt > 0) {
+        const mr = $('.media', fcardOf[i]).getBoundingClientRect();
         toWorld(mr.left + mr.width / 2, mr.top + mr.height / 2, vTmp);
         x = lerp(x, vTmp.x, le); y = lerp(y, vTmp.y, le); z = lerp(z, 0, le) + Math.sin(lt * Math.PI) * .5;
         ry = lerp(ry, 0, le); w = lerp(cw, mr.width * k_, le); h = lerp(ch, mr.height * k_, le);
@@ -2144,19 +2111,20 @@ function frame(now) {
     : us < PH.hero ? (a > .5 ? FEAT[0] : null) : us < PH.turn ? FEAT[curFace] : null;
   tintTarget.set(tintedProject?.acc ?? '#bfeeea').lerp(WHITE, .25);
   tint.lerp(tintTarget, Math.min(dt * 3, 1)); L.uTint.value.copy(tint);
-  if (FLAT) beatEl.textContent = 'Flat · ' + (box?.form ?? DROP).label;
-  else if (us >= PH.hero && us < PH.turn) beatEl.textContent += ' · ' + featuredForm(curFace).label;
 
   if (box && sheet.hidden) {
     const s = box.s * .8;
     cubeBtn.style.cssText = `left:${box.x - s / 2}px;top:${box.y - s / 2}px;width:${s}px;height:${s}px`;
     cubeBtn.classList.add('hit');
+    // name the project a click would open
+    const target = box.phase === 'turn' ? FEAT[curFace] : FLAT ? box.project ?? FEAT[0] : FEAT[0], label = `Open ${target.title}`;
+    if (cubeBtn.getAttribute('aria-label') !== label) cubeBtn.setAttribute('aria-label', label);
   } else cubeBtn.style.cssText = 'width:0;height:0';
 
   gl.rtU.uTextScroll.value = FLAT ? sy : 0;
   gl.rtU.uTextAlpha.value = FLAT ? 1 : 1 - sm(.012, .07, us);
   gl.shared.uTime.value = t; gl.shared.uScroll.value = sy;
-  gl.render(alpha > .002, !FLAT && ringO > .002, VIEW === 'about');
+  gl.render(alpha > .002, !FLAT && (ringO > .002 || !!peek), VIEW === 'about');
   requestAnimationFrame(frame);
 }
 /* =====================================================================
@@ -2467,14 +2435,15 @@ function vizHTML(key) {
 
 /* ---------- page ---------- */
 const csView = $('#case'), csRoot = $('#csRoot');
+const altText = s => String(s ?? '').replace(/<[^>]*>/g, '').replace(/"/g, '&quot;');
 let csId = null, csGlobe = null;
 function mediaHTMLcs(m) {
-  if (m.carousel) return `<figure class="cs-fig cs-car"><div class="cs-frame cs-track">${m.carousel.map(x => `<img src="${x.src}" alt="" loading="lazy" data-cap="${x.cap}">`).join('')}</div>
+  if (m.carousel) return `<figure class="cs-fig cs-car"><div class="cs-frame cs-track">${m.carousel.map(x => `<img src="${x.src}" alt="${altText(x.cap)}" loading="lazy" data-cap="${x.cap}">`).join('')}</div>
     <div class="cs-carbar"><figcaption>${m.carousel[0].cap}</figcaption><span class="cs-count">1 / ${m.carousel.length}</span>
       <button class="icon-btn lg i" data-car="-1" aria-label="Previous">${icon('arrow-right', 16)}</button><button class="icon-btn lg i" data-car="1" aria-label="Next">${icon('arrow-right', 16)}</button></div></figure>`;
   if (m.viz) return `<figure class="cs-fig"><div class="cs-frame rec-frame">${vizHTML(m.viz)}</div><figcaption>${m.cap ? m.cap + '. ' : ''}<span class="cs-rec">Recreation, made-up data</span></figcaption></figure>`;
   if (m.video) return `<figure class="cs-fig"${m.maxW ? ` style="width:100%;max-width:${m.maxW};margin-inline:auto"` : ''}><div class="cs-frame"><video src="${m.video}" ${m.poster ? `poster="${m.poster}"` : ''} muted playsinline preload="metadata" ${m.controls ? 'controls data-preview-loop' : 'loop autoplay'}></video></div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
-  if (m.pair) return `<figure class="cs-fig"><div class="cs-pair">${m.pair.map(x => `<div class="cs-pcol"><span class="cs-plabel">${x.label}</span><div class="cs-frame${/\.webp$/.test(x.src) ? ' bare' : ''}"><img src="${x.src}" alt="" loading="lazy"></div></div>`).join('')}</div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
+  if (m.pair) return `<figure class="cs-fig"><div class="cs-pair">${m.pair.map(x => `<div class="cs-pcol"><span class="cs-plabel">${x.label}</span><div class="cs-frame${/\.webp$/.test(x.src) ? ' bare' : ''}"><img src="${x.src}" alt="${altText(x.label + (m.cap ? '. ' + m.cap : ''))}" loading="lazy"></div></div>`).join('')}</div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
   return `<figure class="cs-fig"${m.maxW ? ` style="width:100%;max-width:${m.maxW};margin-inline:auto"` : ''}><div class="cs-frame${/\.webp$/.test(m.src) ? ' bare' : ''}"${m.maxW ? ' style="width:100%"' : ''}><img src="${m.src}" alt="" loading="lazy"></div>${m.cap ? `<figcaption>${m.cap}${m.mid ? '. <span class="cs-rec">Recreation</span>' : ''}</figcaption>` : ''}</figure>`;
 }
 /* ---------- lightbox: click any case study image to see it full size ---------- */
@@ -2514,6 +2483,7 @@ function lbClose() {
   lbFrom?.focus?.({ preventScroll: true });
 }
 csRoot.addEventListener('click', e => { const img = e.target.closest('.cs-media img'); if (img) lbOpen(img); });
+csRoot.addEventListener('keydown', e => { const img = e.target.closest?.('.cs-media img'); if (img && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lbOpen(img); } });
 lbox.addEventListener('click', e => {
   if (e.target.closest('.lb-prev')) return lbShow(lbAt - 1);
   if (e.target.closest('.lb-next')) return lbShow(lbAt + 1);
@@ -2568,8 +2538,12 @@ function renderCase(id) {
         ${c.learned ? `<section class="cs-learned"><h2>What I’d take forward</h2><p>${c.learned}</p></section>` : ''}
       </div>
     </div>
+    <section class="wrap cs-hire"><h2>Hiring a product designer? Let’s talk.</h2>
+      <div class="contact-links"><a href="mailto:nlagravinese@gmail.com">nlagravinese@gmail.com</a><a href="${RESUME}" target="_blank" rel="noopener">Résumé</a></div></section>
     <a class="wrap cs-next" href="#${next.id}"><span>Next project</span><b>${next.title}</b><em>${next.org}</em></a>`;
   hydrateIcons(csRoot);
+  // images open full size: reachable by keyboard too
+  $$('.cs-media img', csRoot).forEach(img => { img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-label', `View larger${img.alt ? ': ' + img.alt : ''}`); });
   $$('.cs-car', csRoot).forEach(car => {
     const tr = $('.cs-track', car), imgs = $$('img', tr), cap = $('figcaption', car), cnt = $('.cs-count', car);
     const caps = CASES[id].sections.flatMap(s => s.media || []).find(m => m.carousel).carousel.map(x => x.cap);
@@ -2616,25 +2590,16 @@ function setupCaseReveal() {
   const blocks = $$('.cs-glance, .cs-meta, .cs-note, .cs-text, .cs-sec > .cs-media > *, .cs-more h2, .cs-card, .cs-quote, .cs-learned, .cs-next', csRoot);
   blocks.forEach(block => block.classList.add('cs-reveal', 'cs-reveal-pending'));
 
-  // Short covers can leave room for the overview at load. Wait for the reader’s first scroll.
-  const start = () => {
-    if (scrollY <= 0) return;
-    removeEventListener('scroll', start);
-    observer = new IntersectionObserver((entries, observer) => {
-      entries.forEach(({ isIntersecting, target }) => {
-        if (!isIntersecting) return;
-        target.classList.remove('cs-reveal-pending');
-        observer.unobserve(target);
-      });
-    }, { rootMargin: `0px 0px -${Math.round(innerHeight * .25)}px 0px` });
-    blocks.forEach(block => observer.observe(block));
-  };
-  let observer;
-  addEventListener('scroll', start, { passive: true });
-  cleanupCaseReveal = () => {
-    removeEventListener('scroll', start);
-    observer?.disconnect();
-  };
+  // Blocks already on screen reveal right away, so a short cover never leaves an empty screen.
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      target.classList.remove('cs-reveal-pending');
+      observer.unobserve(target);
+    });
+  }, { rootMargin: `0px 0px -${Math.round(innerHeight * .25)}px 0px` });
+  blocks.forEach(block => observer.observe(block));
+  cleanupCaseReveal = () => observer.disconnect();
 }
 let csFrom = null;
 function goCase(id, from) {
@@ -2657,7 +2622,12 @@ requestAnimationFrame(tickCase);
 // views: home, work, about, contact, case.
 let VIEW = 'home';
 const views = $$('.view');
-function route() {
+// each history entry remembers its scroll, so Back lands where you left off
+const scrollMem = {}, SITE_TITLE = document.title;
+let entryKey = null;
+history.scrollRestoration = 'manual';
+addEventListener('scroll', () => { if (entryKey !== null) scrollMem[entryKey] = scrollY; }, { passive: true });
+function route(moveFocus) {
   const h = (location.hash || '').slice(1), v = ['work', 'about', 'contact'].includes(h) ? h : CASES[h] ? 'case' : 'home';
   if (v === VIEW && document.documentElement.dataset.view && (v !== 'case' || h === csId)) return;
   cleanupCasePreviews?.();
@@ -2668,18 +2638,28 @@ function route() {
   VIEW = v; document.documentElement.dataset.view = v;
   views.forEach(x => x.hidden = x.dataset.view !== v);
   if (sheet && !sheet.hidden) closeSheet();
-  scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  const back = history.state?.k != null && history.state.k in scrollMem;
+  if (history.state?.k == null) history.replaceState({ k: `${Date.now()}-${Math.random()}` }, '');
+  entryKey = history.state.k;
+  const y = back ? scrollMem[entryKey] : 0;
+  scrollTo({ top: y, left: 0, behavior: 'instant' });
+  // the views' ids match their hashes, so the browser can still jump to the section afterwards
+  if (back) requestAnimationFrame(() => requestAnimationFrame(() => scrollTo({ top: y, left: 0, behavior: 'instant' })));
   if (v === 'case') {
     setupCaseReveal();
     setupCasePreviews();
   }
-  us = v === 'home' ? 0 : 1; wobPrev = 0;
+  us = v !== 'home' ? 1 : FLAT || !y ? 0 : clamp(y / Math.max(story.offsetHeight - innerHeight, 1), 0, 1); wobPrev = 0;
   const cur = views.find(x => !x.hidden);
+  document.title = v === 'home' ? SITE_TITLE : `${v === 'case' ? byId(h).title : v[0].toUpperCase() + v.slice(1)}, Nicolò Lagravinese`;
+  const h1 = moveFocus && cur?.querySelector('h1');
+  if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
   if (v === 'case' && csFrom) playCaseIn();
   else if (!RM && cur && v !== 'case') cur.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: SMOOTH });
   requestAnimationFrame(() => { gl?.drawText(); refractAll(); });
 }
-addEventListener('hashchange', route);
+addEventListener('hashchange', () => route(true));
+$('#skip').addEventListener('click', () => { const h1 = views.find(x => !x.hidden)?.querySelector('h1'); if (h1) { h1.tabIndex = -1; h1.focus(); } });
 addEventListener('scroll', () => document.documentElement.classList.toggle('scrolled', scrollY > 60), { passive: true });
 route();
 requestAnimationFrame(frame);
