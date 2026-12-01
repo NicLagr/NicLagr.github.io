@@ -312,6 +312,14 @@ html.flat .fgrid .card{opacity:1!important;pointer-events:auto!important}
 .skip{position:fixed;left:16px;top:16px;z-index:100;padding:11px 18px;border:0;border-radius:999px;background:var(--abyss);color:var(--ink);font:500 14px var(--body);cursor:pointer;transform:translateY(-160%)}
 .skip:focus-visible{transform:none}
 .peek-cap{position:absolute;margin:0;font-size:13.5px;color:var(--ink-2);pointer-events:none;opacity:0}
+.story-links{position:absolute;margin:0;padding:0;list-style:none}
+.story-links a{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.story-links a:focus-visible{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);z-index:60;width:auto;height:auto;overflow:visible;clip-path:none;transform:translateX(-50%);padding:12px 20px;border-radius:999px;background:var(--abyss);color:var(--ink);font:500 15px var(--body);text-decoration:none}
+.story-links a span{color:var(--ink-2)}
+@media (max-width:820px){ .contact-wrap{position:relative;isolation:isolate} .contact-wrap::before{content:'';position:absolute;inset:-12% -16px;z-index:-1;pointer-events:none;background:radial-gradient(70% 55% at 40% 60%,rgba(4,26,32,.55),transparent 78%)} }
+html.flat .story-links{display:none}
+html.scrolled .links{--ta:.62}
+.contact-page .contact-links a,.contact-page .avail{text-shadow:0 1px 14px rgba(4,26,32,.65)}
 .peek-cap b{display:block;margin-bottom:3px;font:500 clamp(18px,1.5vw,22px)/1.2 var(--display);letter-spacing:-.01em;color:var(--ink)}
 html.flat .peek-cap{display:none}
 .about footer{position:relative;z-index:1;margin-top:clamp(80px,10vw,140px)}
@@ -649,6 +657,7 @@ h1[tabindex="-1"]{outline:none}
         </div>
       </div>
 
+      <ul class="story-links" id="storyLinks" aria-label="Featured projects"></ul>
       <div class="caption" id="facePanel">
         <p class="fp-org" id="fpOrgLabel"></p>
         <h2 class="fp-title" id="fpTitle"></h2>
@@ -1425,6 +1434,10 @@ const PH = { hero: .10, turn: .70, square: .78, unfold: .88 };
 const STEP = (PH.turn - PH.hero - .04) / Math.max(FEAT.length - 1, 1);
 const storyY = u => story.offsetTop + u * (story.offsetHeight - innerHeight);
 const go = y => scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
+// the ring's projects only exist on the canvas: mirror them as links so keyboard and screen readers reach them.
+// Focusing one turns the ring to it; Enter opens it.
+$('#storyLinks').innerHTML = FEAT.map((p, i) => `<li><a href="#${p.id}" data-i="${i}">${p.title}<span> · ${p.org}</span></a></li>`).join('');
+$('#storyLinks').addEventListener('focusin', e => { const a = e.target.closest('a[data-i]'); if (a && !FLAT) scrollTo({ top: storyY(PH.hero + +a.dataset.i * STEP), behavior: 'instant' }); });
 const goFace = i => FLAT ? openSheet(FEAT[i], fcardOf[i]) : go(storyY(PH.hero + i * STEP));
 const goWork = () => FLAT ? $('#selected').scrollIntoView({ behavior: 'smooth' }) : go(storyY(1));
 
@@ -1980,7 +1993,7 @@ function frame(now) {
     if (pw >= 200) {
       const top = tb + (band - (pw * .6 + CAP)) / 2;
       toWorld(W - edge - pw / 2, top + pw * .3, vPeek); peek = { w: pw * k_, h: pw * .6 * k_ };
-      peekCap.style.cssText = `left:${W - edge - pw}px;top:${top + pw * .6 + 12}px;width:${pw}px;opacity:${pk}`;
+      peekCap.style.cssText = `left:${W - edge - pw}px;top:${top + pw * .6 + 12}px;width:${pw}px;opacity:${Math.max(0, 1 - a * 2.2)}`;
     }
   }
   if (!peek && peekCap.style.opacity !== '0') peekCap.style.opacity = '0';
@@ -2447,9 +2460,9 @@ function mediaHTMLcs(m) {
     <div class="cs-carbar"><figcaption>${m.carousel[0].cap}</figcaption><span class="cs-count">1 / ${m.carousel.length}</span>
       <button class="icon-btn lg i" data-car="-1" aria-label="Previous">${icon('arrow-right', 16)}</button><button class="icon-btn lg i" data-car="1" aria-label="Next">${icon('arrow-right', 16)}</button></div></figure>`;
   if (m.viz) return `<figure class="cs-fig"><div class="cs-frame rec-frame">${vizHTML(m.viz)}</div><figcaption>${m.cap ? m.cap + '. ' : ''}<span class="cs-rec">Recreation, made-up data</span></figcaption></figure>`;
-  if (m.video) return `<figure class="cs-fig"${m.maxW ? ` style="width:100%;max-width:${m.maxW};margin-inline:auto"` : ''}><div class="cs-frame"><video src="${m.video}" ${m.poster ? `poster="${m.poster}"` : ''} muted playsinline preload="metadata" ${m.controls ? 'controls data-preview-loop' : 'loop autoplay'}></video></div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
+  if (m.video) return `<figure class="cs-fig"${m.maxW ? ` style="width:100%;max-width:${m.maxW};margin-inline:auto"` : ''}><div class="cs-frame"><video src="${m.video}"${m.cap ? ` aria-label="${altText(m.cap)}"` : ''} ${m.poster ? `poster="${m.poster}"` : ''} muted playsinline preload="metadata" ${m.controls ? 'controls data-preview-loop' : 'loop autoplay'}></video></div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
   if (m.pair) return `<figure class="cs-fig"><div class="cs-pair">${m.pair.map(x => `<div class="cs-pcol"><span class="cs-plabel">${x.label}</span><div class="cs-frame${/\.webp$/.test(x.src) ? ' bare' : ''}"><img src="${x.src}" alt="${altText(x.label + (m.cap ? '. ' + m.cap : ''))}" loading="lazy"></div></div>`).join('')}</div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
-  return `<figure class="cs-fig"${m.maxW ? ` style="width:100%;max-width:${m.maxW};margin-inline:auto"` : ''}><div class="cs-frame${/\.webp$/.test(m.src) ? ' bare' : ''}"${m.maxW ? ' style="width:100%"' : ''}><img src="${m.src}" alt="" loading="lazy"></div>${m.cap ? `<figcaption>${m.cap}${m.mid ? '. <span class="cs-rec">Recreation</span>' : ''}</figcaption>` : ''}</figure>`;
+  return `<figure class="cs-fig"${m.maxW ? ` style="width:100%;max-width:${m.maxW};margin-inline:auto"` : ''}><div class="cs-frame${/\.webp$/.test(m.src) ? ' bare' : ''}"${m.maxW ? ' style="width:100%"' : ''}><img src="${m.src}" alt="${altText(m.cap)}" loading="lazy"></div>${m.cap ? `<figcaption>${m.cap}${m.mid ? '. <span class="cs-rec">Recreation</span>' : ''}</figcaption>` : ''}</figure>`;
 }
 /* ---------- lightbox: click any case study image to see it full size ---------- */
 const lbox = document.createElement('div');
@@ -2518,7 +2531,7 @@ function renderCase(id) {
     const title = s.h.slice(s.h.indexOf(': ') + 2);
     return `<div class="cs-card"><h3>${title[0].toUpperCase() + title.slice(1)}</h3>${s.p.map(p => `<p>${p}</p>`).join('')}<div class="cs-media">${sectionMedia(s.media)}</div></div>`;
   };
-  const cover = c.cover.viz ? vizHTML(c.cover.viz) : `<img src="${c.cover.src}" width="${c.cover.width}" height="${c.cover.height}" alt="">`;
+  const cover = c.cover.viz ? vizHTML(c.cover.viz) : `<img src="${c.cover.src}" width="${c.cover.width}" height="${c.cover.height}" alt="${altText(p.title)}">`;
   csRoot.innerHTML = `
     <div class="wrap cs-hero">
       <header class="cs-head">
