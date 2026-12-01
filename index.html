@@ -669,7 +669,7 @@ h1[tabindex="-1"]{outline:none}
     <div class="intro-photo"><img src="img/portrait.jpg" alt="Nicolò outdoors, trees and hills behind him"></div>
     <div>
       <h2>Hey, I’m Nicolò.</h2>
-      <p>I design software and build the frontend myself, so what I draw is what ships. Based in Boston, graduating from Northeastern in December 2026.</p>
+      <p>I design software and build the frontend myself, so what I draw is what ships. Based in Connecticut, graduating from Northeastern in December 2026.</p>
       <a class="more-link" href="#about">More about me<span data-ico="arrow-right"></span></a>
     </div>
   </section>
@@ -1853,7 +1853,7 @@ function initGL() {
 /* ================= choreography ================= */
 const anchor = $('#cubeAnchor'), cubeBtn = $('#cubeBtn'), facePanel = $('#facePanel'), ugHead = $('.ugrid-head'), coverHit = $('#coverHit');
 const sections = ['about'].map(id => document.getElementById(id));
-const navLinks = $$('.links a[data-s]');
+const navLinks = $$('.links a[data-s]'), slotBtn = $('#slot');
 let mouse = { x: 0, y: 0 }, last = performance.now(), introStart = null, prevAct = undefined, curFace = 0, frameN = 0, hovering = false;
 const accent = new THREE.Color('#8fe3e0'), accTarget = new THREE.Color(), tint = new THREE.Color('#bfeeea'), tintTarget = new THREE.Color(), WHITE = new THREE.Color('#ffffff');
 addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; mouse.px = e.clientX; mouse.py = e.clientY; mouse.seen = true; }, { passive: true });
@@ -1940,6 +1940,8 @@ function frame(now) {
   $('.wordmark').style.opacity = 1 - sm(0, .6, dock);
   $('.wordmark').style.pointerEvents = dock > .3 ? 'none' : '';
   nav.classList.toggle('docked', dock > .5);
+  // the docked home button is invisible until docked, so keep it out of the tab order until then
+  if (slotBtn.tabIndex !== (dock > .5 ? 0 : -1)) { slotBtn.tabIndex = dock > .5 ? 0 : -1; slotBtn.setAttribute('aria-hidden', dock > .5 ? 'false' : 'true'); }
   if (dock < .5 && menuOpen) toggleMenu(false);
   const act = VIEW === 'home' ? null : VIEW === 'case' ? 'work' : VIEW;
   if (act !== prevAct) { prevAct = act; navLinks.forEach(l => l.classList.toggle('on', l.dataset.s === act)); navLens.to(navLinks.find(l => l.dataset.s === act)); }
@@ -2498,7 +2500,7 @@ addEventListener('keydown', e => {
 }, true);
 addEventListener('hashchange', lbClose);
 
-const CASE_NEXT = { noto: 'weather-viz', 'jewelry-crm': 'weather-viz' };
+const CASE_NEXT = { noto: 'weather-viz' };
 function renderCase(id) {
   const c = CASES[id], p = byId(id), i = PROJECTS.findIndex(x => x.id === id), next = byId(CASE_NEXT[id]) ?? PROJECTS[(i + 1) % PROJECTS.length];
   const secs = [];
