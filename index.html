@@ -506,6 +506,27 @@ h1[tabindex="-1"]{outline:none}
 .cs-count{font:500 12px var(--body);color:var(--ink-3)}
 .cs-carbar [data-car="-1"] svg{transform:rotate(180deg)}
 .cs-media img{cursor:zoom-in}
+/* Nurture Nest icon library: big preview on the 44 grid, every icon beside it */
+.ni{box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(220px,320px) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding:clamp(18px,3vw,36px);border-radius:18px;background:#FAF6F0;color:#1F1A17}
+.ni-stage{aspect-ratio:1;border-radius:14px;background-color:#fff;background-image:linear-gradient(rgba(31,26,23,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,26,23,.07) 1px,transparent 1px);background-size:calc(100%/11) calc(100%/11);box-shadow:inset 0 0 0 1px #E4D8C9}
+.ni-stage svg{display:block;width:100%;height:100%;transition:transform .35s var(--ease),opacity .2s}
+.ni-stage.swap svg{transform:scale(.92);opacity:0;transition:none}
+.ni-view h4{margin:18px 0 4px;font:600 22px/1.2 var(--body)}
+.ni-view p{margin:0;font-size:15px;line-height:1.45;color:#5B5049}
+.ni-chip{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:999px;background:#F0DCD2;color:#8F3E22;font-size:13.5px;font-weight:500}
+.ni-chip:empty{display:none}
+.ni-lib h5{margin:0 0 8px;font:500 14px var(--body);color:#5B5049}
+.ni-lib h5:not(:first-child){margin-top:20px}
+.ni-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.ni-t{aspect-ratio:1;padding:10%;border:0;border-radius:12px;background:none;cursor:pointer;transition:background .2s,box-shadow .2s,opacity .2s}
+.ni-t svg{display:block;width:100%;height:100%;transition:transform .25s var(--ease)}
+.ni-lib:hover .ni-t:not(:hover){opacity:.45}
+.ni-t:hover,.ni-t:focus-visible{background:#fff;box-shadow:0 6px 18px -8px rgba(31,26,23,.35)}
+.ni-t[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px #B2522F}
+.ni-t:hover svg,.ni-t:focus-visible svg{transform:scale(1.18)}
+.ni-t:focus-visible{outline:2px solid #B2522F;outline-offset:2px}
+@media (max-width:700px){.ni{grid-template-columns:minmax(0,1fr)}.ni-g{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.ni-view{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}.ni-view h4{margin-top:0}}
+@media (prefers-reduced-motion:reduce){.ni-stage svg,.ni-t,.ni-t svg{transition:none}.ni-t:hover svg,.ni-t:focus-visible svg{transform:none}}
 .lbox{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 72px) clamp(16px,6vw,96px) calc(env(safe-area-inset-bottom,0px) + 28px);background:rgba(2,20,24,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;transition:opacity .25s var(--ease);cursor:zoom-out}
 .lbox.on{opacity:1}
 .lbox img{display:block;max-width:100%;max-height:calc(100dvh - 170px);width:auto;height:auto;border-radius:14px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8);transform:scale(.97);transition:transform .35s var(--ease);cursor:default}
@@ -2296,6 +2317,9 @@ const CASES = {
       { h: "Explain the result in everyday language",
         p: ["A club leader trying the screen couldn’t interpret the score and severity label. I rewrote the result around the frequency of the feelings the user reported, using the same language as the check-in."],
         media: [{"src":"img/cs/nurture-nest/dev-past-results.webp","cap":"Past results after the rewrite. Same information, no diagnosis, nothing to learn"}] },
+      { h: "Draw icons from the place it’s used",
+        p: ["Dwenase is Akan and Twi-speaking, so I drew simplified Adinkra marks for the main areas of the app. Each week of pregnancy gets a local fruit or seed, drawn to scale, so the size lands at a glance."],
+        media: [{ nnIcons: true, cap: 'Point at or tap any icon to see it up close' }] },
     ],
     build: { h: 'An accessible system for developer handoff',
       p: ['I documented component variants so the student development team could build the redesign consistently. I checked the palette against WCAG AA contrast requirements and specified 16px body text and 56px touch targets for one-handed use on a phone.'],
@@ -2397,7 +2421,41 @@ function vizHTML(key) {
 const csView = $('#case'), csRoot = $('#csRoot');
 const altText = s => String(s ?? '').replace(/<[^>]*>/g, '').replace(/"/g, '&quot;');
 let csId = null, csGlobe = null;
+/* Nurture Nest icon set. Meanings and week ranges come from the project's Figma foundations page */
+const NN_SPRITE = IMG('nurture-nest', 'icons.svg');
+const NN_MARKS = [['akoma', 'Akoma', 'The heart: patience and endurance', 'Home, wellbeing'], ['nkyinkyim', 'Nkyinkyim', 'The twists of life: adaptability, resilience', 'Screening, progress'],
+  ['mate-masie', 'Mate Masie', 'What I hear, I keep: understanding, wisdom', 'Resources, learning'], ['nkonsonkonson', 'Nkonsonkonson', 'Chain links: we are linked, in life and after', 'Contacts, community']];
+const NN_WEEKS = [['sesame-seed', 'Weeks 1 to 4'], ['millet-grain', 'Week 5'], ['black-eyed-pea', 'Week 6'], ['ackee-apple', 'Weeks 7 to 8'], ['dawadawa-seed', 'Weeks 9 to 10'],
+  ['hog-plum', 'Week 11'], ['lime', 'Weeks 12 to 14'], ['avocado', 'Weeks 15 to 16'], ['mango', 'Week 17'], ['passion-fruit', 'Week 18'], ['papaya', 'Weeks 19 to 20'],
+  ['plantain', 'Weeks 21 to 25'], ['pineapple', 'Weeks 26 to 31'], ['watermelon', 'Weeks 32 to 37'], ['yam-tuber', 'Weeks 38 to 40']]
+  .map(([id, weeks]) => { const n = id.replace(/-/g, ' '); return [id, n[0].toUpperCase() + n.slice(1), `${weeks}. Drawn to scale in the same frame.`, '']; });
+const NN_ICONS = [...NN_MARKS, ...NN_WEEKS];
+const nnUse = id => `<svg viewBox="0 0 44 44" aria-hidden="true"><use href="${NN_SPRITE}#${id}"/></svg>`;
+function nnIconsHTML() {
+  const tiles = list => `<div class="ni-g">${list.map(([id, name]) => `<button class="ni-t" data-ni="${id}" aria-label="${name}" aria-pressed="false">${nnUse(id)}</button>`).join('')}</div>`;
+  return `<div class="ni"><div class="ni-view"><div class="ni-stage"></div><div><h4></h4><p></p><span class="ni-chip"></span></div></div>
+    <div class="ni-lib"><h5>Adinkra marks, one per area of the app</h5>${tiles(NN_MARKS)}<h5>Week sizes, local fruits and seeds</h5>${tiles(NN_WEEKS)}</div></div>`;
+}
+function nnIconsInit(el) {
+  const stage = $('.ni-stage', el), tiles = $$('.ni-t', el);
+  let pinned = 'akoma', shown;
+  const show = id => {
+    if (id === shown) return; shown = id;
+    const [, name, line, chip] = NN_ICONS.find(x => x[0] === id);
+    stage.innerHTML = nnUse(id); stage.classList.add('swap'); requestAnimationFrame(() => stage.classList.toggle('swap', false));
+    $('h4', el).textContent = name; $('p', el).textContent = line; $('.ni-chip', el).textContent = chip;
+  };
+  const pin = id => { pinned = id; tiles.forEach(t => t.setAttribute('aria-pressed', t.dataset.ni === id)); show(id); };
+  tiles.forEach(t => {
+    t.addEventListener('pointerenter', () => show(t.dataset.ni));
+    t.addEventListener('focus', () => show(t.dataset.ni));
+    t.addEventListener('click', () => pin(t.dataset.ni));
+  });
+  $('.ni-lib', el).addEventListener('pointerleave', () => show(pinned));
+  pin(pinned);
+}
 function mediaHTMLcs(m) {
+  if (m.nnIcons) return `<figure class="cs-fig">${nnIconsHTML()}${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
   if (m.carousel) return `<figure class="cs-fig cs-car"><div class="cs-frame cs-track">${m.carousel.map(x => `<img src="${x.src}" alt="${altText(x.cap)}" loading="lazy" data-cap="${x.cap}">`).join('')}</div>
     <div class="cs-carbar"><figcaption>${m.carousel[0].cap}</figcaption><span class="cs-count">1 / ${m.carousel.length}</span>
       <button class="icon-btn lg i" data-car="-1" aria-label="Previous">${icon('arrow-right', 16)}</button><button class="icon-btn lg i" data-car="1" aria-label="Next">${icon('arrow-right', 16)}</button></div></figure>`;
@@ -2512,6 +2570,7 @@ function renderCase(id) {
     tr.addEventListener('scroll', () => requestAnimationFrame(show), { passive: true });
     $$('[data-car]', car).forEach(b => b.addEventListener('click', () => { const i = (at() + +b.dataset.car + imgs.length) % imgs.length; tr.scrollTo({ left: i * tr.clientWidth, behavior: RM ? 'auto' : 'smooth' }); }));
   });
+  $$('.ni', csRoot).forEach(nnIconsInit);
   const gc = $('canvas[data-globe]', csRoot);
   csGlobe = null;
   if (gc) { csGlobe = globeDrawer(gc); csGlobe(3); }
