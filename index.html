@@ -603,37 +603,6 @@ h1[tabindex="-1"]{outline:none}
 .rt-a{display:flex;gap:6px;flex-wrap:wrap}
 .rt-a i{font-style:normal;font-size:11px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.08)}
 .rt-a i.dis{opacity:.3;text-decoration:line-through}
-/* live demo: Notification Center recipients, rebuilt with made-up people */
-.nd-frame{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,24px);overflow:visible;border-radius:0}
-.nd-col{display:flex;flex-direction:column;gap:10px;min-width:0}
-.nd-tag{font-size:13.5px;font-weight:500;color:var(--ink-2)}
-.nd-card{flex:1;padding:22px 24px;border-radius:16px;background:#fff;color:#18181b;font-size:15px;line-height:1.4;box-shadow:0 30px 60px -36px rgba(0,14,18,.8)}
-.nd-card h4{margin:0 0 4px;font-size:16px;font-weight:600}
-.nd-sub{margin:0 0 16px;font-size:13.5px;color:#64748b}
-.nd-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0}
-.nd-row.in{padding-left:18px}
-.nd-row.in.off{opacity:.35;pointer-events:none}
-.nd-sw{flex:none;position:relative;width:44px;height:24px;border:0;border-radius:999px;background:#e2e8f0;cursor:pointer;transition:background .2s}
-.nd-sw::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s var(--ease)}
-.nd-sw[aria-checked=true]{background:#6366f1}
-.nd-sw[aria-checked=true]::after{transform:translateX(20px)}
-.nd-sw:focus-visible,.nd-ck input:focus-visible+i,.nd-btn:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
-.nd-admin{margin-top:12px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:13.5px;color:#64748b}
-.nd-admin b{display:block;margin-bottom:2px;font-weight:600;color:#18181b}
-.nd-toast{margin-top:14px;padding:10px 12px;border-radius:10px;background:#f4f4f5;font-size:13.5px;color:#18181b;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
-.nd-toast.on{opacity:1;transform:none}
-.nd-dlg h5{margin:16px 0 6px;font-size:14.5px;font-weight:500;color:#3f3f46}
-.nd-ck{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
-.nd-ck input{position:absolute;opacity:0;width:1px;height:1px}
-.nd-ck i{flex:none;width:20px;height:20px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #cbd5e1;display:grid;place-items:center;transition:background .15s}
-.nd-ck input:checked+i{background:#6366f1;box-shadow:none}
-.nd-ck input:checked+i::after{content:'';width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
-.nd-none{margin:16px 0 0;font-size:13.5px;color:#64748b}
-.nd-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-.nd-btn{padding:9px 16px;border:0;border-radius:9px;font:500 14px var(--body);cursor:pointer;background:#6366f1;color:#fff}
-.nd-btn.ghost{background:#fff;color:#18181b;box-shadow:inset 0 0 0 1px #d4d4d8}
-.nd-sent{margin:14px 0 0;min-height:2.8em;font-size:13.5px;color:#15803d}
-@media (max-width:700px){.nd-frame{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){
   .cs-sec{grid-template-columns:minmax(0,1fr)}
   .cs-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2157,13 +2126,16 @@ const CASES = {
         p: ['I brought an audit of every email and its recipients to kickoff. It helped us agree on one settings page for session emails and preserve each organization’s existing recipients until an admin changed a setting.',
           'That gave admins control without changing email behavior for everyone at rollout.'],
         media: [
-          { src: IMG('noto', 'notifications-recipients-evolution.png'), cap: 'From read-only to configurable preferences' }] },
+          { src: IMG('noto', 'notifications-recipients-evolution.png'), cap: 'Four rounds of the Recipients panel' }] },
       { h: 'Switches save, checkboxes wait',
         p: ['I used Claude Code to build the demo in Noto itself. In one design review, we agreed that admins would set defaults on the Notifications page and staff would choose who to email for the current change in the dialog.',
           'Settings switches save immediately. The dialog starts from those defaults, and its checkboxes apply only when staff confirm the reschedule.'],
         media: [
-          { demo: 'noto-recipients', cap: 'Try it. Flip a setting, then confirm the reschedule. Rebuilt from the shipped design with made-up people.' },
-          { video: IMG('noto', 'proto-nc-demo.mp4'), poster: IMG('noto', 'proto-nc-demo-poster.jpg'), controls: true, cap: 'The demo branch, before the design meeting' }] },
+          { video: IMG('noto', 'proto-nc-demo.mp4'), poster: IMG('noto', 'proto-nc-demo-poster.jpg'), controls: true, cap: 'The demo branch, before the design meeting' },
+          { pair: [
+            { src: IMG('noto', 'notifications-panel-poster.jpg'), label: 'Saved preferences' },
+            { src: IMG('noto', 'notifications-dialog-poster.jpg'), label: 'One session' },
+          ], cap: 'The shipped controls in each context' }] },
       { h: 'Showing what belongs to what',
         p: ['I put three layouts side by side for the team to try. We chose the closer spacing and an indented row under each recipient group. The connecting line made the default look like a separate setting, so we dropped it before shipping.'],
         media: [
@@ -2425,62 +2397,7 @@ function vizHTML(key) {
 const csView = $('#case'), csRoot = $('#csRoot');
 const altText = s => String(s ?? '').replace(/<[^>]*>/g, '').replace(/"/g, '&quot;');
 let csId = null, csGlobe = null;
-/* live demos inside case studies: html() draws the piece, init() wires it up */
-const DEMOS = {
-  'noto-recipients': {
-    html: () => `<div class="nd-col"><span class="nd-tag">Notifications page, saves as you click</span>
-      <div class="nd-card"><h4>Recipients</h4><p class="nd-sub">When off, they never get this email. When on, you choose whether to email them each time you reschedule.</p>
-        <div class="nd-row"><span>Students and guardians</span><button class="nd-sw" role="switch" data-k="fam" aria-label="Students and guardians"></button></div>
-        <div class="nd-row in" data-in="fam"><span>Selected by default</span><button class="nd-sw" role="switch" data-k="famDef" aria-label="Students and guardians selected by default"></button></div>
-        <div class="nd-row"><span>Instructors</span><button class="nd-sw" role="switch" data-k="ins" aria-label="Instructors"></button></div>
-        <div class="nd-row in" data-in="ins"><span>Selected by default</span><button class="nd-sw" role="switch" data-k="insDef" aria-label="Instructors selected by default"></button></div>
-        <div class="nd-admin"><b>Admins to notify</b>Sam Patel always gets a copy.</div>
-        <div class="nd-toast" role="status" aria-live="polite"></div></div></div>
-      <div class="nd-col"><span class="nd-tag">Edit session dialog, waits for Confirm</span>
-        <div class="nd-card nd-dlg"><h4>Edit session</h4><p class="nd-sub">Ava’s piano lesson moves from Thursday 4:00 PM to Friday 5:00 PM.</p>
-          <div class="nd-pick"></div>
-          <div class="nd-acts"><button class="nd-btn ghost" data-act="reset">Cancel</button><button class="nd-btn" data-act="send">Confirm</button></div>
-          <p class="nd-sent" aria-live="polite"></p></div></div>`,
-    init(el) {
-      const st = { fam: true, famDef: true, ins: true, insDef: false }, pick = {};
-      const label = { fam: 'Students and guardians', ins: 'Instructors' };
-      const who = { fam: 'the Brooks family', ins: 'instructor Leo Park' };
-      const toast = $('.nd-toast', el), sent = $('.nd-sent', el), box = $('.nd-pick', el);
-      let tt;
-      const openDialog = () => {
-        ['fam', 'ins'].forEach(k => pick[k] = st[k] && st[k + 'Def']);
-        const groups = ['fam', 'ins'].filter(k => st[k]);
-        box.innerHTML = groups.length
-          ? `<h5>Reschedule email</h5>${groups.map(k => `<label class="nd-ck"><input type="checkbox" data-p="${k}"${pick[k] ? ' checked' : ''}><i></i>${label[k]}</label>`).join('')}`
-          : `<p class="nd-none">Both groups are off, so the dialog asks nothing.</p>`;
-        sent.textContent = '';
-      };
-      const draw = () => {
-        $$('.nd-sw', el).forEach(b => b.setAttribute('aria-checked', st[b.dataset.k]));
-        $$('[data-in]', el).forEach(r => { const off = !st[r.dataset.in]; r.classList.toggle('off', off); $('button', r).tabIndex = off ? -1 : 0; });
-      };
-      el.addEventListener('click', e => {
-        const sw = e.target.closest('.nd-sw'), act = e.target.closest('[data-act]');
-        if (sw) {
-          const k = sw.dataset.k; st[k] = !st[k]; draw(); openDialog();
-          const g = k.replace('Def', '');
-          toast.textContent = k.endsWith('Def') ? `${label[g]} ${st[k] ? 'start selected' : 'start unselected'} in the dialog` : `${label[g]} ${st[k] ? 'will' : 'won’t'} get Session rescheduled emails`;
-          toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2600);
-        }
-        if (act?.dataset.act === 'reset') openDialog();
-        if (act?.dataset.act === 'send') {
-          $$('[data-p]', el).forEach(c => pick[c.dataset.p] = c.checked);
-          const to = ['fam', 'ins'].filter(k => st[k] && pick[k]).map(k => who[k]);
-          const all = [...to, 'admin Sam Patel'];
-          sent.textContent = `Emailed ${all.length > 1 ? all.slice(0, -1).join(', ') + ' and ' + all.at(-1) : all[0]}.`;
-        }
-      });
-      draw(); openDialog();
-    },
-  },
-};
 function mediaHTMLcs(m) {
-  if (m.demo) return `<figure class="cs-fig"><div class="cs-frame nd-frame" data-demo="${m.demo}">${DEMOS[m.demo].html()}</div>${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`;
   if (m.carousel) return `<figure class="cs-fig cs-car"><div class="cs-frame cs-track">${m.carousel.map(x => `<img src="${x.src}" alt="${altText(x.cap)}" loading="lazy" data-cap="${x.cap}">`).join('')}</div>
     <div class="cs-carbar"><figcaption>${m.carousel[0].cap}</figcaption><span class="cs-count">1 / ${m.carousel.length}</span>
       <button class="icon-btn lg i" data-car="-1" aria-label="Previous">${icon('arrow-right', 16)}</button><button class="icon-btn lg i" data-car="1" aria-label="Next">${icon('arrow-right', 16)}</button></div></figure>`;
@@ -2595,7 +2512,6 @@ function renderCase(id) {
     tr.addEventListener('scroll', () => requestAnimationFrame(show), { passive: true });
     $$('[data-car]', car).forEach(b => b.addEventListener('click', () => { const i = (at() + +b.dataset.car + imgs.length) % imgs.length; tr.scrollTo({ left: i * tr.clientWidth, behavior: RM ? 'auto' : 'smooth' }); }));
   });
-  $$('[data-demo]', csRoot).forEach(el => DEMOS[el.dataset.demo].init(el));
   const gc = $('canvas[data-globe]', csRoot);
   csGlobe = null;
   if (gc) { csGlobe = globeDrawer(gc); csGlobe(3); }
